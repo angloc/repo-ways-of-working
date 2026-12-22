@@ -7,7 +7,7 @@ Prerequisite: administration rights on `angloc/repo-ways-of-working`, and a term
 3. If the script prints a link and a one-time code, open the link and enter the code. The script installs `gh` when `gh` is missing, and it ignores the token of the Codespace, which has no administration permission.
 4. Read the output. Each setting gets one line that starts `ok`, and the script ends with `All settings are in place`.
 5. Run `gh auth logout`. The login that the script created is stored in plain text in the Codespace.
-6. On a scratch branch, change `AGENTS.md` and open a pull request: the pull request must not merge without review by a code owner. Change `README.md` on another scratch branch: that pull request must not merge without one approval.
+6. On a scratch branch, change `AGENTS.md` and open a pull request: the pull request must not merge without review by a code owner. Change `README.md` on another scratch branch: that pull request must not merge without one approval. This repository waives the check under [decision 0015](../../decisions/0015-no-approval-gate-until-policy-bot.md): both pull requests merge once `ci` passes.
 
 The script is safe to run again. It sets:
 
@@ -21,7 +21,7 @@ It then reads every setting back and compares the setting with the repository fi
 
 Run the script before the first tag. A tag run of the release workflow creates the `release` environment without a reviewer when the environment does not exist.
 
-The default-branch ruleset lists the repository administrator as a bypass actor for pull requests, as [decision 0009](../../decisions/0009-agents-push-as-the-owner.md) records. Remove the entry when a separate agent identity exists.
+The default-branch ruleset of this repository requires no approval, no code-owner review and has no bypass actor, as [decision 0015](../../decisions/0015-no-approval-gate-until-policy-bot.md) records. The template ruleset still requires one approval and review by a code owner.
 
 If a step fails, read the fix that matches the message: [Resource not accessible by integration](fix-resource-not-accessible-by-integration.md), [gh: command not found](fix-gh-command-not-found.md) or [no such file or directory](fix-ruleset-file-not-found.md).
 
