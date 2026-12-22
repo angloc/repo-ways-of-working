@@ -4,7 +4,7 @@ Each target is a Make target. `VERSION_TAG` sets the version for `package` (defa
 
 ## install
 
-Installs `uv` at the pinned version and syncs the locked environment. Run once in a new environment. Needs `python3` with `pip`, and refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`.
+Installs `jq` and `shellcheck` with `apt-get` when missing, installs `uv` at the pinned version and syncs the locked environment. Run once in a new environment. Needs `python3` with `pip`, `apt-get`, and refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`.
 
 ## verify
 
@@ -16,7 +16,7 @@ Runs `ruff format --check` over `src` and `tests`.
 
 ## lint
 
-Runs `ruff check`, validates each skill with `skills-ref`, and runs `skilllint` for the size caps, the paths in `SKILL.md` and the action pins in the templates.
+Runs `ruff check`, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action pins in the templates, and runs `shellcheck` over `scripts/`.
 
 ## vulnerability-check
 
@@ -37,3 +37,11 @@ Runs `ruff format` over `src` and `tests`. Rewrites files.
 ## docs-check
 
 Runs `package`, then the rules of the documentation check over the repository and `dist/`. A failure starts with `rule N:`.
+
+## scripts/protect-repository.sh
+
+Applies the repository settings of `policy/pull-request.md` and reads each setting back. Run `bash scripts/protect-repository.sh [OWNER/NAME]` as a repository administrator, from any directory. Without an argument, the script takes `OWNER/NAME` from the origin remote. The script is safe to run again. Procedure: [protect the repository](how-to/protect-the-repository.md).
+
+The script installs `gh` with `apt-get` when `gh` is missing, signs in through the browser when no login exists, and runs `gh` without `GITHUB_TOKEN` and `GH_TOKEN`. It sets two rulesets from `.github/rulesets/`, the `release` environment with the signed-in user as the required reviewer, a read-only default workflow token, secret scanning with push protection, and private vulnerability reporting.
+
+Exit status 0 means that every setting matches. Exit status 1 means that a step failed, the login has no administration rights, or a setting that GitHub holds differs from the repository files; a line that starts `FAIL` names the setting. Messages that need an action: `Resource not accessible by integration` ([fix](how-to/fix-resource-not-accessible-by-integration.md)), `gh: command not found` ([fix](how-to/fix-gh-command-not-found.md)) and `no such file or directory` for a ruleset file ([fix](how-to/fix-ruleset-file-not-found.md)).

@@ -23,6 +23,12 @@ install:
 		echo "install changes the machine. Run it in CI, in a container or in a dedicated virtual machine (set DEDICATED_ENVIRONMENT=1 there)."; \
 		exit 1; \
 	fi
+	@for tool in jq shellcheck; do \
+		if ! command -v $$tool > /dev/null; then \
+			sudo=; if [ "$$(id -u)" != 0 ]; then sudo=sudo; fi; \
+			$$sudo apt-get update && $$sudo apt-get install -y --no-install-recommends $$tool; \
+		fi; \
+	done
 	python3 -m pip install --user --break-system-packages "uv==$(UV_VERSION)"
 	uv sync --locked --no-install-project
 
@@ -35,6 +41,7 @@ lint:
 	uv run ruff check src tests
 	@for skill in skills/*/; do uv run skills-ref validate "$$skill"; done
 	uv run python -m repoways.skilllint skills
+	shellcheck scripts/*.sh
 
 # The audit leaves out skills-ref: it comes from a pinned commit, not from PyPI.
 vulnerability-check:

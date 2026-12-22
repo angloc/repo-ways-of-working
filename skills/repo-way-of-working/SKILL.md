@@ -17,13 +17,13 @@ Copy each file with `cp`. Never retype, paraphrase or edit an installed copy.
 | --- | --- | --- |
 | `references/policy.md` | `POLICY.md` | Always. The policy is the core: rules for every commit. The policy opens with the purpose, and the first line records the edition of the way of working. |
 | `references/addons/<name>.md` | `policy/<name>.md` | `docs`, `knowledge`, `pull-request` and `release` always. `web` only where the repository delivers pages or runs code in a browser. `rap` only for a project with analytical scope (section Analytical projects). `research` only where the scope includes experimental research, together with `rap`. Add-ons hold rules for one task. `POLICY.md` says when to read each add-on. |
-| `references/profiles/<language>.md` | `policy/<language>.md` | One file for each language of the repository: `go`, `python`, `javascript`, `rust`, `bash` or `powershell`. Also `skills` for each repository that delivers agent skills, which includes each repository with a user or installer audience (`POLICY.md` section 4). |
+| `references/profiles/<language>.md` | `policy/<language>.md` | One file for each language of the repository: `go`, `python`, `javascript`, `rust`, `bash` or `powershell`. Also `bash` in every repository, for `scripts/protect-repository.sh`. Also `skills` for each repository that delivers agent skills, which includes each repository with a user or installer audience (`POLICY.md` section 4). |
 
 ## Files that the procedures use to build repository files
 
 `references/docs-check-spec.md` specifies the documentation check that Procedure A builds.
 
-The files in `assets/templates/` are starting files, not verbatim copies. Fill the placeholders and adapt the file to the repository, then write the file at the path in the second column.
+The files in `assets/templates/` are starting files, not verbatim copies. Fill the placeholders and adapt the file to the repository, then write the file at the path in the second column. `protect-repository.sh` has no placeholders: copy the file verbatim and make the file executable.
 
 | File in `assets/templates/` | Written to |
 | --- | --- |
@@ -38,6 +38,7 @@ The files in `assets/templates/` are starting files, not verbatim copies. Fill t
 | `CODEOWNERS` | `.github/CODEOWNERS` |
 | `ruleset-default-branch.json` | `.github/rulesets/default-branch.json` |
 | `ruleset-tags.json` | `.github/rulesets/tags.json` |
+| `protect-repository.sh` | `scripts/protect-repository.sh` |
 
 User prefers consultation to assumption. Ambiguous: ask. Suggestions welcome. Add nothing not asked for.
 
@@ -124,7 +125,7 @@ Omit `## Commands` when empty.
 
 ## Step 4: Write the mechanics
 
-Read `policy/release.md`, `policy/pull-request.md`, `policy/docs.md` and the installed profile of each repository language first. Create from the files in `assets/templates/` (second table), filling the placeholders (repository name, default branch, base image, tool versions): `.gitignore`, `.gitattributes`, `.devcontainer/`, Makefile, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`. Adapt Makefile, ci.yml and release.yml to the languages of the repository, using the installed profiles. Add `.env.example` only if the application reads settings from the environment, with one entry for each setting. Build the tag script (`policy/release.md`) and the documentation check (`references/docs-check-spec.md`). Create `release.yml`, the tag script and `make package` even when the set of deliverables is empty. Create `.github/CODEOWNERS` and the two ruleset definitions from the templates. Write the developer documents (`policy/docs.md`) for the Makefile and the devcontainer, including `docs/developer/how-to/protect-the-repository.md`: each repository setting of `policy/pull-request.md`, with the command that applies the setting and the check that confirms the setting. Pin action versions to current commit SHAs and tool versions to current releases.
+Read `policy/release.md`, `policy/pull-request.md`, `policy/docs.md` and the installed profile of each repository language first. Create from the files in `assets/templates/` (second table), filling the placeholders (repository name, default branch, base image, tool versions): `.gitignore`, `.gitattributes`, `.devcontainer/`, Makefile, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`, `scripts/protect-repository.sh`. Add `shellcheck` to the `install` and `lint` targets of the Makefile (Bash profile). Adapt Makefile, ci.yml and release.yml to the languages of the repository, using the installed profiles. Add `.env.example` only if the application reads settings from the environment, with one entry for each setting. Build the tag script (`policy/release.md`) and the documentation check (`references/docs-check-spec.md`). Create `release.yml`, the tag script and `make package` even when the set of deliverables is empty. Create `.github/CODEOWNERS` and the two ruleset definitions from the templates. Write the developer documents (`policy/docs.md`) for the Makefile and the devcontainer, including `docs/developer/how-to/protect-the-repository.md`: how to run `scripts/protect-repository.sh`, which applies each repository setting of `policy/pull-request.md` and reads the setting back, and the scratch-branch check. Pin action versions to current commit SHAs and tool versions to current releases.
 
 Build the documentation check and the tag script test-first (`POLICY.md` section 2).
 
@@ -136,7 +137,7 @@ Build the documentation check and the tag script test-first (`POLICY.md` section
 
 ## Step 5: Verify and hand over
 
-In a dedicated environment, run `make install` and `make verify` from clean clone. Push the work. An empty remote has no base branch: push the first commit to the default branch, and use pull requests for later changes. Then ask the user to apply the rulesets and the `release` environment, and to confirm on a scratch branch that a change to a protected file cannot merge without review by a code owner. Confirm CI reports `ci` green. With user's agreement, push an `-rc.1` tag on the head commit of the default branch or of an open pull request; confirm `release.yml` produces a pre-release holding the deliverables so far and, where `dist/` has files, `SHA256SUMS`. Deleting the test tag and pre-release is user's decision.
+In a dedicated environment, run `make install` and `make verify` from clean clone. Push the work. An empty remote has no base branch: push the first commit to the default branch, and use pull requests for later changes. Then ask the user to run `scripts/protect-repository.sh` as an administrator before the first tag (a tag run creates the `release` environment without a reviewer), and to confirm on a scratch branch that a change to a protected file cannot merge without review by a code owner. Confirm CI reports `ci` green. With user's agreement, push an `-rc.1` tag on the head commit of the default branch or of an open pull request; confirm `release.yml` produces a pre-release holding the deliverables so far and, where `dist/` has files, `SHA256SUMS`. Deleting the test tag and pre-release is user's decision.
 
 Then tell user: what moved where (Step 1 table), dropped passages, open questions carried over, increments whose deliverables are still open questions, what is left for user (licence, the repository settings of `policy/pull-request.md`, secrets, the identity of agents).
 
