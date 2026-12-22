@@ -10,10 +10,10 @@ Agents authenticate as the owner, under the exception of [decision 0009](0009-ag
 
 ## Decision
 
-Register a separate agent account, invite the account to the repository as a collaborator without administration permission, and connect agents to the account. The owner approves each pull request of the agent account as code owner. When the arrangement works, a new change ends decision 0009: the bypass entry leaves `.github/rulesets/default-branch.json`, the exception leaves `AGENTS.md`, and decision 0009 becomes `Superseded by 0015`.
+Register a separate agent account, invite the account to the repository as a collaborator without administration permission, and connect agents to the account. Chat and web sessions use the account that `/web-setup` connects, and the access of that account to several repositories is accepted. A standalone agent session uses a fine-grained token of the agent account, limited to one repository. The owner approves each pull request of the agent account as code owner. When the arrangement works, a new change ends decision 0009: the bypass entry leaves `.github/rulesets/default-branch.json`, the exception leaves `AGENTS.md`, and decision 0009 becomes `Superseded by 0015`.
 
 ## Consequences
 
 Project-wide. The agent account can push branches and open pull requests. The agent account cannot change a ruleset, create a `v*` tag, run `scripts/protect-repository.sh` or approve its own pull request.
 
-Not yet verified: the way to connect Claude Code on the web to another account. The documented route, `/web-setup`, applies to every repository that the sessions use, and no test has tried the route with a second account. Until the owner confirms that the agent account works, decision 0009 stays in force and this record stays `Proposed`. The [how-to](../developer/how-to/protect-the-repository.md#give-agents-their-own-account) gives the steps.
+Not yet verified: the way to connect Claude Code on the web to another account. No test has tried `/web-setup` with a second account, and the documentation does not say whether `/web-setup` replaces an existing connection. Until the owner confirms that the agent account works, decision 0009 stays in force and this record stays `Proposed`. The [how-to](../developer/how-to/protect-the-repository.md#give-agents-their-own-account) gives the steps.

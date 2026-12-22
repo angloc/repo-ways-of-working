@@ -33,8 +33,8 @@ You need a second GitHub account that you control and that GitHub's terms allow 
 2. On the repository, open Settings, Collaborators, and invite the agent account. A personal repository gives a collaborator write access and never administration. An organisation repository needs the Write role.
 3. Sign in as the agent account and accept the invitation.
 4. Connect agents to the account:
-   - Claude Code on the web: in a terminal run `unset GITHUB_TOKEN GH_TOKEN`, then `gh auth login --hostname github.com --git-protocol https --web` and sign in as the agent account. Run `claude`, then `/web-setup`. The connection applies to every repository that your sessions use, so the agent account needs access to each of them.
-   - Claude Code in a Codespace or on a dedicated machine: create a fine-grained token for the agent account, limited to this repository, with write access to contents and pull requests, and set the token as `GH_TOKEN` for the agent.
+   - Chat and web sessions: in a terminal run `unset GITHUB_TOKEN GH_TOKEN`, then `gh auth login --hostname github.com --git-protocol https --web` and sign in as the agent account. Run `claude`, then `/web-setup`. The connection applies to every repository that your sessions use. Invite the agent account to each repository that sessions should reach, with write access only.
+   - Standalone agent sessions (a Codespace or a dedicated machine): create a fine-grained token for the agent account, limited to this repository, with write access to contents and pull requests, and set the token as `GH_TOKEN` for the agent.
 5. Check that the agent account has no administration rights: signed in as the agent account, `gh api repos/<owner>/<name> --jq .permissions.admin` prints `false`.
 6. Ask an agent to open a pull request that changes `README.md`. The author of the pull request is the agent account.
 7. Signed in as the owner, approve the pull request. Once `ci` passes, the pull request merges without the bypass.
