@@ -11,7 +11,8 @@ This policy (`POLICY.md`) governs development in a GitHub repository built with 
 | Add or change knowledge-base content or structure | `policy/knowledge.md` |
 | Add or change an audience document, or a use case | `policy/docs.md` |
 | Add or change pages, styles or browser code, or their tests | `policy/web.md` (installed only where the repository delivers pages or runs code in a browser) |
-| Add or change analytical work, or experimental research | `policy/rap.md` (installed only where `AGENTS.md` declares analytical scope) |
+| Add or change analytical work | `policy/rap.md` (installed only where `AGENTS.md` declares analytical scope) |
+| Add or change experimental research | `policy/research.md` (installed only where `AGENTS.md` declares experimental research, together with `policy/rap.md`) |
 
 The policy is normative. Where AGENTS.md or another document disagrees with the policy, the policy wins, except where an approved exception allows otherwise. AGENTS.md holds only what the policy lacks: the project description, project mandates and project-specific commands.
 
