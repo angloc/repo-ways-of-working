@@ -10,9 +10,9 @@ description: Unresolved questions and known risks, with what each affects. Read 
 
 The validator `skills-ref` is not on PyPI, and its README says that the validator is for demonstration only. The repository pins a commit and runs the validator in `lint`. A defect in the validator could pass an invalid skill or reject a valid skill. Watch for a released validator and replace the pin.
 
-## Ruleset definitions are untested
+## Ruleset behaviour is partly untested
 
-No one has applied `.github/rulesets/default-branch.json` and `.github/rulesets/tags.json` to GitHub from this repository. Open: whether `required_approving_review_count` of 0 with `require_code_owner_review` makes review mandatory only for owned files, and whether the bypass entry of the default-branch ruleset lets the sole owner merge a pull request. The scratch-branch check in [protect the repository](../developer/how-to/protect-the-repository.md) answers both.
+Both rulesets are active on GitHub. The default-branch ruleset requires one approving review, because a count of 0 does not enforce `require_code_owner_review`. Open: whether the bypass entry of the default-branch ruleset lets the sole owner merge a pull request, and whether the tag ruleset limits `v*` tags to administrators. The scratch-branch check in [protect the repository](../developer/how-to/protect-the-repository.md) answers the first.
 
 ## Agents push as the owner
 

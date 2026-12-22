@@ -13,7 +13,7 @@ Check each setting:
 
 1. `gh api repos/angloc/repo-ways-of-working/rulesets --jq '.[].name'` lists `default branch` and `release tags`.
 2. `gh api repos/angloc/repo-ways-of-working/environments/release --jq '.protection_rules'` lists a required reviewer.
-3. On a scratch branch, change `AGENTS.md` and open a pull request: the pull request must not merge without review by a code owner. Change `README.md` on another scratch branch: that pull request must merge once `ci` passes.
+3. On a scratch branch, change `AGENTS.md` and open a pull request: the pull request must not merge without review by a code owner. Change `README.md` on another scratch branch: that pull request must not merge without one approval.
 
 The default-branch ruleset lists the repository administrator as a bypass actor for pull requests, as [decision 0009](../../decisions/0009-agents-push-as-the-owner.md) records. Remove the entry when a separate agent identity exists.
 

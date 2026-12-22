@@ -18,14 +18,14 @@ These files decide what the policy, CI and releases do: `POLICY.md`, `policy/`, 
 
 Repository settings enforce this rule and the other rules of this policy:
 
-- The default-branch ruleset (`.github/rulesets/default-branch.json`) requires a pull request, the `ci` check and review by a code owner, and blocks force-pushes and deletion.
+- The default-branch ruleset (`.github/rulesets/default-branch.json`) requires a pull request, the `ci` check, one approving review and review by a code owner for each protected file, and blocks force-pushes and deletion. The approval count is at least 1: a count of 0 switches off the code-owner requirement.
 - The tag ruleset (`.github/rulesets/tags.json`) limits the creation, change and deletion of `v*` tags to administrators.
 - The environment `release` requires a human reviewer. Each publish job of the release workflow uses the environment.
 - The default token of workflows is read-only. Secret scanning with push protection, and private vulnerability reporting, are on.
 
 An agent never pushes as an identity that can approve or merge a change to a protected file, or change a ruleset. Give agents a separate account or app without administration permission. A repository whose agents still push as the owner records the interim as an exception (see below), with the bypass that the owner holds.
 
-No file sets these settings. An administrator applies them (`docs/developer/how-to/protect-the-repository.md` gives the commands), then confirms them on a scratch branch: a change to a protected file must not merge without review by a code owner, and a change to no protected file must merge.
+No file sets these settings. An administrator applies them (`docs/developer/how-to/protect-the-repository.md` gives the commands), then confirms them on a scratch branch: a change to a protected file must not merge without review by a code owner, and a change to no protected file must not merge without one approval.
 
 ## Decisions
 
