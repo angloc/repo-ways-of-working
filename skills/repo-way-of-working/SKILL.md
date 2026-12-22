@@ -16,7 +16,7 @@ Copy each file with `cp`. Never retype, paraphrase or edit an installed copy.
 | Source file | Installed as | Install |
 | --- | --- | --- |
 | `references/policy.md` | `POLICY.md` | Always. The policy is the core: rules for every commit. The policy opens with the purpose, and the first line records the edition of the way of working. |
-| `references/addons/<name>.md` | `policy/<name>.md` | `docs`, `knowledge`, `pull-request` and `release` always. `web` only where the repository delivers pages or runs code in a browser. `rap` only for a project with analytical scope (section Analytical projects). Add-ons hold rules for one task. `POLICY.md` says when to read each add-on. |
+| `references/addons/<name>.md` | `policy/<name>.md` | `docs`, `knowledge`, `pull-request` and `release` always. `web` only where the repository delivers pages or runs code in a browser. `rap` only for a project with analytical scope (section Analytical projects). `research` only where the scope includes experimental research, together with `rap`. Add-ons hold rules for one task. `POLICY.md` says when to read each add-on. |
 | `references/profiles/<language>.md` | `policy/<language>.md` | One file for each language of the repository: `go`, `python`, `javascript`, `rust`, `bash` or `powershell`. Also `skills` for each repository that delivers agent skills, which includes each repository with a user or installer audience (`POLICY.md` section 4). |
 
 ## Files that the procedures use to build repository files
@@ -142,7 +142,7 @@ Then tell user: what moved where (Step 1 table), dropped passages, open question
 
 # Analytical projects
 
-Apply these additions to Procedure A for a project with analytical scope, and to Procedure B for a change to the `rap` add-on. The Step 1 mapping holds the scope and the open questions for confirmation.
+Apply these additions to Procedure A for a project with analytical scope, and to Procedure B for a change to the `rap` or `research` add-on. The Step 1 mapping holds the scope and the open questions for confirmation.
 
 ## Additions to Procedure A
 
@@ -150,15 +150,15 @@ During Inputs, identify the analytical outputs and the steps that produce them. 
 
 Use existing project names and documents where they serve the same purpose. Add destinations only when needed. Map aims and reproduction instructions to README or the operator guide, current methods and boundaries to knowledge, assurance to docs/quality/, research plans and protocols to docs/research/, executable configurations to config/, input descriptions to data/, evidence manifests to outputs/ and reproducible reports to reports/. Retain bibliographic keys in one source such as references.bib. Generate repeated appendices from that source. Preserve original frozen protocols, negative results, provenance, amendments and signed reviews as evidence. Do not discard them as dated history or rewrite them to describe a later method. Respect access rights when deciding which originals to store externally.
 
-In Step 2 install `references/addons/rap.md` as `policy/rap.md` only for a project with analytical scope. Identify the applicable workflows and any experimental subset in AGENTS.md and link to the quality specification. In Step 3 record responsibilities, outstanding checks and the work needed to close gaps. Never infer completed review or authorisation. For Step 4 use the supplementary checks below. In Step 5 report which routes and inputs were actually exercised, the scope of independent reproduction, remaining manual work and limitations.
+In Step 2 install `references/addons/rap.md` as `policy/rap.md` only for a project with analytical scope, and `references/addons/research.md` as `policy/research.md` only where the scope includes experimental research. Identify the applicable workflows and any experimental subset in AGENTS.md and link to the quality specification. In Step 3 record responsibilities, outstanding checks and the work needed to close gaps. Never infer completed review or authorisation. For Step 4 use the supplementary checks below. In Step 5 report which routes and inputs were actually exercised, the scope of independent reproduction, remaining manual work and limitations.
 
 ## Additions to the documentation check specification
 
-For RAP projects only, check the add-on hash, the scope declaration and the links to the quality specification, reproduction instructions and any declared protocols, deviations and evidence records. Check local links and citation keys where used. Validate declared configuration and manifest formats, unique IDs and input references. Use small valid and invalid examples. Check remote content at acquisition or reproduction, not during routine documentation checks. No blanket size or date constraints on analytical records outside the knowledge base. Leave methodological judgements, licence decisions and the adequacy of review to reviewers.
+For RAP projects only, check the add-on hash, the scope declaration and the links to the quality specification and reproduction instructions. Where `policy/research.md` is installed, also check its hash and the links to any declared protocols, deviations and evidence records. Check local links and citation keys where used. Validate declared configuration and manifest formats, unique IDs and input references. Use small valid and invalid examples. Check remote content at acquisition or reproduction, not during routine documentation checks. No blanket size or date constraints on analytical records outside the knowledge base. Leave methodological judgements, licence decisions and the adequacy of review to reviewers.
 
 ## Additions to Procedure B
 
-For explicitly requested propagation only, assess applicability per project. Install the add-on, scope, checks and hashes for analytical projects only. Preserve the scope of ordinary software projects. Do not alter historical protocols, rerun studies or publish data as a side effect of a policy update.
+For explicitly requested propagation only, assess applicability per project. Install the add-ons, scope, checks and hashes for analytical projects only. Preserve the scope of ordinary software projects. Do not alter historical protocols, rerun studies or publish data as a side effect of a policy update.
 
 # Procedure B: change the policy
 

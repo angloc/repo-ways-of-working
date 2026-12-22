@@ -1,6 +1,6 @@
 # Reproducible Analytical Pipelines (RAP)
 
-Apply this policy to the analytical work identified in AGENTS.md. Apply the final section also to experimental research. Retain the common policy and language profiles for engineering. A mixed project can contain both analytical and other components.
+Apply this policy to the analytical work identified in AGENTS.md. For experimental research, also apply `policy/research.md`. Retain the common policy and language profiles for engineering. A mixed project can contain both analytical and other components.
 
 **Aim.** Another analyst can reproduce the stated outputs from the documented code, inputs and environment without help from the author. State the reproducible boundary if access, hardware or other constraints prevent this end to end. Name the missing evidence and plan proportionate improvements. Never claim a wider scope than was tested.
 
@@ -50,12 +50,3 @@ Keep TDD and the existing per-language coverage floor for reusable pipeline and 
 ## Sharing and continuity
 
 Plan to share code and documentation openly where appropriate. Record restrictions on data, models, code and outputs separately. Observe licences, confidentiality and publication authority. Do not change visibility or grant access without authorisation. Keep credentials and sensitive records out of tracked files and logs. For external inputs document stable identifiers, acquisition, verification, access requirements, retention and recovery. Provide safe example data where practical. Document how another authorised analyst obtains access without the original operator’s account. Exercise handover in proportion to risk and retain evidence of any independent rerun.
-
-## Experimental research
-
-These additional provisions address scientific inference. They are local extensions to RAP.
-
-1. Distinguish exploratory from confirmatory work. Give each reported experiment a stable ID. For confirmation, freeze the protocol before examining confirmatory outcomes. Specify hypotheses, populations, controls, primary and secondary measures, exclusions, stopping rules, uncertainty and selection or multiplicity rules as relevant. Record the revision and timing. Distinguish internal registration from external preregistration.
-2. Protect evaluation data from fitting and tuning. Check group overlap, aliases, repeated observations and leakage appropriate to the design. Record model and dataset revisions, sources of supervision and any unknown exposure. Predefine essential positive and negative controls.
-3. Keep the frozen protocol. Append deviations with timing, rationale, outcomes already seen and consequences for interpretation. Link altered runs to their protocol and predecessors. Label post hoc analyses as exploratory. Retain negative, inconclusive and invalid results with their limitations. Keep execution status separate from scientific interpretation.
-4. Accept an experiment on valid execution, adequate controls and reproducible reporting. Never require a preferred scientific result for CI or completion. Failed essential controls limit the claims. Keep a durable evidence record after the completed increment leaves PROJECT_PLAN.md. Use the existing software tag rules for releases. Assign separate protocol versions, run IDs and publication identifiers without changing software tags.
