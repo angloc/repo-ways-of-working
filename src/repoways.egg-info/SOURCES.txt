@@ -1,0 +1,6 @@
+pyproject.toml
+src/repoways.egg-info/PKG-INFO
+src/repoways.egg-info/SOURCES.txt
+src/repoways.egg-info/dependency_links.txt
+src/repoways.egg-info/requires.txt
+src/repoways.egg-info/top_level.txt

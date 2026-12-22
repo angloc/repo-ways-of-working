@@ -1,0 +1,16 @@
+# Build output
+dist/
+build/
+
+# Ephemeral work
+wip/
+
+# Secrets
+.env
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,49 @@
+[project]
+name = "repoways"
+description = "Development tooling for the repo-ways-of-working repository"
+requires-python = ">=3.13"
+dynamic = ["version"]
+dependencies = [
+    "markdown-it-py>=3.0",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.10",
+    "pip-audit>=2.7",
+    "pytest>=8.0",
+    "pytest-timeout>=2.3",
+    "ruff>=0.8",
+    "skills-ref",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+skills-ref = { git = "https://github.com/agentskills/agentskills", rev = "83021e2be457a9b6679148719c1f6074f0ad975e", subdirectory = "skills-ref" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+timeout = 60
+addopts = "-ra --import-mode=importlib"
+
+[tool.coverage.run]
+source = ["src"]
+data_file = "build/.coverage"
+patch = ["subprocess"]
+parallel = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

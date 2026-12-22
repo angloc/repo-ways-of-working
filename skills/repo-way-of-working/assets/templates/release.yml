@@ -1,0 +1,90 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Language setup for the main language. Go shown.
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Check the tag
+        run: go run ./cmd/tagcheck "$TAG" go.mod
+      - name: Check that no release exists for the tag
+        run: |
+          if output="$(gh release view "$TAG" 2>&1)"; then
+            echo "A release already exists for $TAG."
+            exit 1
+          elif ! grep -q 'release not found' <<<"$output"; then
+            echo "$output"
+            exit 1
+          fi
+      - name: Check the tagged commit
+        run: |
+          if git merge-base --is-ancestor "$GITHUB_SHA" "origin/$DEFAULT_BRANCH"; then
+            exit 0
+          fi
+          case "$TAG" in
+            *-rc.*) ;;
+            *) echo "A final tag must be on a commit of $DEFAULT_BRANCH."; exit 1 ;;
+          esac
+          open_prs="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            --jq "[.[] | select(.state == \"open\" and .head.sha == \"$GITHUB_SHA\")] | length")"
+          ci_passed="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+            --jq '[.check_runs[] | select(.name == "ci" and .conclusion == "success")] | length')"
+          if [ "$open_prs" -lt 1 ] || [ "$ci_passed" -lt 1 ]; then
+            echo "A release candidate off $DEFAULT_BRANCH must tag the head of an open pull request whose ci check succeeded."
+            exit 1
+          fi
+
+  build:
+    needs: [validate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION_TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: make install
+      - run: make verify
+      # With deliverables, upload dist/ as a workflow artifact here.
+
+  # The set of deliverables is empty, so a release holds only the generated
+  # notes: no checksums, artifact transfer or attestation. With deliverables,
+  # download the artifact, attest it and pass the files to gh release create.
+  publish-github-release:
+    needs: [validate, build]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Create the release
+        run: |
+          flags=()
+          case "$TAG" in *-rc.*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "${flags[@]}"

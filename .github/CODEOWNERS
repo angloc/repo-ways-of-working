@@ -1,0 +1,8 @@
+# These files decide what the policy, CI and releases do. A pull request that
+# changes one of them needs review by an owner named here.
+/POLICY.md @angloc
+/policy/ @angloc
+/AGENTS.md @angloc
+/Makefile @angloc
+/.github/ @angloc
+/docs/doccheck.yaml @angloc

@@ -1,0 +1,4 @@
+{
+  "name": "<repository name>",
+  "build": { "dockerfile": "Dockerfile", "context": ".." }
+}

@@ -1,0 +1,18 @@
+# Documentation check specification
+
+Specification for the documentation check that Procedure A builds. The check is a command in the language of the repository (`make docs-check` runs the command). The check composes established tools for generic work (YAML parsing, Markdown link and anchor checking) and adds custom code only for the rules below. The check takes the repository root and `dist/`, skips `wip/`, skips an audience whose documents do not exist yet, and names the violated rule in each failure message. Test the check like an application: run the check over temporary repositories, with a valid fixture and an invalid fixture for each constraint.
+
+1. Every concept (non-reserved `.md` under `docs/knowledge/`) opens with a `---` block that parses as YAML. `type`, `title` and `description` are non-empty strings, and `description` is one line. `tags`, if present, is a list of strings. There is no `timestamp` key. `index.md` files have no frontmatter, except the root `index.md`, whose only key is `okf_version` with the value `"0.2"`. No `log.md` exists.
+2. Every concept and every subdirectory under `docs/knowledge/` is listed in the `index.md` of the parent directory, in the form of `policy/knowledge.md`. Every index entry resolves.
+3. Every relative link in the knowledge base, the decision records, `AGENTS.md`, `PROJECT_PLAN.md`, `README.md` and the audience documents resolves. Every fragment matches a heading.
+4. Size caps hold: knowledge files at most 20,480 bytes, `AGENTS.md` at most 12,288 bytes.
+5. Every increment in `PROJECT_PLAN.md` has Benefit, Deliver, Docs, Use cases, Publishes, Acceptance and at least one Read first link. Every `Use cases:` entry is `none` or a list of ids that exist in the `use-cases` concept. Every `Docs:` entry is `none`, `add <path>` or `change <path>`, and every `change` path exists or is added by an earlier increment.
+6. No knowledge heading contains a year.
+7. Decision records have file names `NNNN-slug.md`, with unique numbers. Each record has the sections Status, Context, Decision and Consequences. Status is `Proposed`, `Accepted`, `Rejected`, `Withdrawn` or `Superseded by NNNN`, and the superseding record exists.
+8. The concepts `architecture`, `tech-stack`, `open-questions` and `use-cases` exist, and `platforms` exists where `dist/` holds files.
+9. `dist/` holds exactly the files that `platforms` lists (a directory entry stands for the files beneath the directory), with `<version>` replaced, plus `SHA256SUMS`. Without a `platforms` concept, `dist/` is empty.
+10. The SHA-256 of `POLICY.md` and of each file in `policy/` equals the value recorded in the configuration of the check. The hashes detect local edits only. The hashes do not prove that the files match the canonical text.
+11. Every file under `docs/user/`, `docs/installer/` and `docs/developer/` has a path that `policy/docs.md` permits for the audience, and the `README.md` of the audience links to the file. Every how-to and tutorial ends with a line `Verified by: <paths>` where every path exists, or with a line `Not verified: <reason>`.
+12. Every section of `use-cases` has an id, and a `Status:` of `delivered` or `not yet built`. Where the status is `delivered`, the section has a `How-to:` link to `docs/user/how-to/<id>.md`, and the file exists.
+13. The first line of `POLICY.md` is `Way-of-working edition: ` followed by a Semantic Versioning 2.0.0 version.
+14. `.github/CODEOWNERS` names an owner for `/POLICY.md`, `/policy/`, `/AGENTS.md`, `/Makefile` and `/.github/`, and the files `.github/rulesets/default-branch.json` and `.github/rulesets/tags.json` exist.

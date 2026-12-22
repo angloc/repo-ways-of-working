@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: repoways
+Version: 0.0.0
+Summary: Development tooling for the repo-ways-of-working repository
+Requires-Python: >=3.13
+Requires-Dist: markdown-it-py>=3.0
+Requires-Dist: pyyaml>=6.0

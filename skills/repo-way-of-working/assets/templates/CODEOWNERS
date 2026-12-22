@@ -1,0 +1,8 @@
+# These files decide what the policy, CI and releases do. A pull request that
+# changes one of them needs review by an owner named here.
+/POLICY.md @<owner>
+/policy/ @<owner>
+/AGENTS.md @<owner>
+/Makefile @<owner>
+/.github/ @<owner>
+/<path of the documentation check configuration> @<owner>

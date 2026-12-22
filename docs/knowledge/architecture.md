@@ -1,0 +1,94 @@
+---
+type: architecture
+title: Architecture
+description: The modules, the design decision that each module hides, and how the release flows. Read before changing code or the layout of the skill.
+---
+
+# Architecture
+
+The repository delivers one agent skill, `repo-way-of-working`. The skill holds the canonical policy text and the procedures that install the policy into other repositories. Python tooling checks the skill and the documents, and packages the skill as a zip. The Makefile wires the tooling, CI runs the Makefile, and the release workflow publishes the zip.
+
+Each module below hides one design decision. The decision records give the reasons.
+
+```mermaid
+flowchart LR
+  skill["repo-way-of-working (skill text)"]
+  packaging --> markdown
+  doccheck --> markdown
+  packaging -->|reads| skill
+  skilllint -->|reads| skill
+  doccheck -->|compares installed copies| skill
+  tagcheck -->|reads edition line| skill
+```
+
+Caption: The tooling reads the skill; `packaging` and `doccheck` share the Markdown parser.
+
+## repo-way-of-working
+
+* **Hides:** the canonical text of the policy, the add-ons, the language profiles, the templates and the two procedures, kept as one unit that other repositories install.
+* **Role:** the source of truth. The root `POLICY.md` and `policy/` are installed copies of `references/`.
+* **Interface:** the `description` and the instructions of `SKILL.md`; the files under `references/` and `assets/templates/`.
+* **Decisions:** [0001](../decisions/0001-split-skill-into-references.md), [0002](../decisions/0002-edition-and-semantic-versioning.md), [0012](../decisions/0012-references-are-the-policy-source.md).
+* **Code:** [skills/repo-way-of-working/](../../skills/repo-way-of-working/)
+
+## tagcheck
+
+* **Hides:** the tag format and the rule that the tag version equals the edition line of `POLICY.md`.
+* **Role:** the one tag script. The release workflow and the tests call it.
+* **Interface:** `check(tag, policy_file)` returns the errors; `python -m repoways.tagcheck <tag> <policy file>` exits 0, 1 or 2.
+* **Decision:** [0003](../decisions/0003-tag-equals-edition.md).
+* **Code:** [src/repoways/tagcheck/](../../src/repoways/tagcheck/)
+
+## packaging
+
+* **Hides:** the zip layout (one top-level directory, sorted entries, fixed timestamps) and the rewrites that make a skill self-contained: the version in `metadata.version` and in the edition line, and the copies of linked human documents.
+* **Role:** `make package` builds each skill into `dist/<name>_<version>.zip`.
+* **Interface:** `build_all(repo_root, version, out_dir)`; `python -m repoways.packaging <root> <version> <out>`.
+* **Decisions:** [0003](../decisions/0003-tag-equals-edition.md), [0010](../decisions/0010-skill-naming-and-document-copies.md), [0011](../decisions/0011-zip-release-format.md).
+* **Code:** [src/repoways/packaging/](../../src/repoways/packaging/)
+
+## skilllint
+
+* **Hides:** the mechanical checks that the Agent Skills validator does not make: size caps, paths that `SKILL.md` names, and the pin format of actions in templates.
+* **Role:** part of `make lint`.
+* **Interface:** `check(skills_dir)` returns the errors; `python -m repoways.skilllint <skills directory>`.
+* **Decision:** [0001](../decisions/0001-split-skill-into-references.md).
+* **Code:** [src/repoways/skilllint/](../../src/repoways/skilllint/)
+
+## doccheck
+
+* **Hides:** the rules of the documentation check and the way that each rule reads the repository.
+* **Role:** `make docs-check`. One module for each area of rules: knowledge base, links, plan, decisions, `dist/`, policy, audience documents and use cases.
+* **Interface:** `check(root, dist, version)` returns failures that start with `rule N:`; `python -m repoways.doccheck <root> <dist> <version>`. The configuration `docs/doccheck.yaml` records the policy hashes and the source of each installed file.
+* **Decisions:** [0007](../decisions/0007-verified-examples.md), [0012](../decisions/0012-references-are-the-policy-source.md).
+* **Code:** [src/repoways/doccheck/](../../src/repoways/doccheck/)
+
+## markdown
+
+* **Hides:** the Markdown parser and the rule that turns a heading into an anchor.
+* **Role:** gives `doccheck` and `packaging` the links, the headings and the anchors of a document.
+* **Interface:** `links(text)`, `headings(text)`, `anchors(text)`.
+* **Decision:** [0013](../decisions/0013-python-uv-tooling.md).
+* **Code:** [src/repoways/markdown/](../../src/repoways/markdown/)
+
+## Release flow
+
+A tag starts the release workflow. The `validate` job runs `tagcheck`. The `build` job runs `make verify`, which packages once and tests the result, and uploads `dist/`. The `publish-github-release` job needs the `release` environment, which waits for a human reviewer, attests the files and creates the release.
+
+```mermaid
+sequenceDiagram
+  actor Owner
+  participant Tag as v* tag
+  participant V as validate
+  participant B as build
+  participant P as publish-github-release
+  Owner->>Tag: push
+  Tag->>V: tagcheck the tag against POLICY.md
+  V->>B: make verify with VERSION_TAG
+  B->>B: upload dist/ as an artifact
+  B->>P: wait for the release environment
+  Owner->>P: approve
+  P->>P: attest dist/SHA256SUMS, then gh release create
+```
+
+Caption: The release publishes the bytes that `build` tested; a release candidate becomes a pre-release.

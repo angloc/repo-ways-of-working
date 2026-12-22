@@ -1,0 +1,55 @@
+# Project plan
+
+## first-release: Release the skill
+
+Benefit: A user can install the skill from one zip file and follow its procedures.
+Deliver:
+* Tag `v0.2.0-rc.1`, then `v0.2.0`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
+* User documents for each use case that the skill covers.
+* A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
+Docs: add docs/user/README.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
+Use cases: install-skill, set-up-new-repo, retrofit-existing-repo, change-policy, propagate-policy
+Publishes: the skill package `repo-way-of-working_<version>.zip`, with `SHA256SUMS`
+Acceptance:
+* The release candidate publishes a pre-release that holds the zip and `SHA256SUMS`, with a provenance attestation.
+* `make verify` passes, and the first line of the packaged `references/policy.md` equals the tag version.
+* Each of the five use cases has its how-to and the status `delivered`.
+* The evaluation on a platform is recorded.
+Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/knowledge/platforms.md), [Use cases](docs/knowledge/use-cases.md)
+
+## dev-image: Publish the shared development image
+
+Benefit: A developer in any repository starts from a prebuilt image, so set-up takes minutes less.
+Deliver:
+* An image for amd64 as a manifest list, tagged with the edition (0.3.0), pinned by digest in the devcontainers, with `install` already run.
+* Devcontainers that build from the image.
+Docs: change docs/developer/how-to/set-up-environment.md
+Use cases: none
+Publishes: the development image
+Acceptance:
+* The image is published for amd64 under the edition tag, and the digest is recorded.
+* A devcontainer built from the image passes `make verify`.
+Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/knowledge/platforms.md)
+
+## pr-review: Review pull requests against the policy
+
+Benefit: Every pull request gets a review that names the policy rules that the pull request breaks.
+Deliver:
+* An agentic review workflow with its own identity, which cannot approve or merge a protected file.
+* An end to the exception that agents push as the owner.
+Docs: change docs/developer/how-to/protect-the-repository.md
+Use cases: none
+Publishes: none
+Acceptance:
+* A pull request that breaks a policy rule receives a review comment that names the rule.
+* The review identity has no permission to approve or merge a change to a protected file.
+Read first: [Architecture](docs/knowledge/architecture.md), [Open questions](docs/knowledge/open-questions.md)
+
+## Deferred
+
+* Support for arm64.
+* Switch the vulnerability check to `uv audit` when uv no longer marks the command as a preview.
+* A script that shares build results between CI jobs, once the cumulative CI time exceeds about ten minutes.
+* Criteria for browser coverage.
+* A shared implementation of the documentation check for other languages.
+* The `audit-repo` use case, as a read-only comparison of a repository with the current edition.

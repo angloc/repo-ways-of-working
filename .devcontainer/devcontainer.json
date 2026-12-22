@@ -1,0 +1,4 @@
+{
+  "name": "repo-ways-of-working",
+  "build": { "dockerfile": "Dockerfile", "context": ".." }
+}

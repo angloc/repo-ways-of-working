@@ -1,0 +1,22 @@
+# Build output
+dist/
+build/
+
+# Python tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Ephemeral work
+wip/
+
+# Secrets
+.env
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
