@@ -12,15 +12,15 @@ The validator `skills-ref` is not on PyPI, and its README says that the validato
 
 ## Ruleset behaviour is partly untested
 
-Both rulesets are active on GitHub. The default-branch ruleset requires one approving review, because a count of 0 does not enforce `require_code_owner_review`. `scripts/protect-repository.sh` has run only against a fake `gh`, not against GitHub. Open: whether the script applies each setting on GitHub as the tests expect, whether the bypass entry of the default-branch ruleset lets the sole owner merge a pull request, and whether the tag ruleset limits `v*` tags to administrators. The scratch-branch check in [protect the repository](../developer/how-to/protect-the-repository.md) answers the second.
+Both rulesets are active on GitHub. A count of 0 does not enforce `require_code_owner_review`, so the default-branch ruleset of this repository sets no approval (decision 0015). `scripts/protect-repository.sh` has run only against a fake `gh`, not against GitHub. Open: whether the script applies each setting on GitHub as the tests expect, and whether the tag ruleset limits `v*` tags to administrators.
 
 ## The release environment has no reviewer yet
 
 The `release` environment exists with no required reviewer, so the publish job of the release workflow runs without a human gate. Running `scripts/protect-repository.sh` sets the reviewer.
 
-## Agents push as the owner
+## No approval gate on protected files
 
-Until a separate agent identity exists, agents push as the owner, which breaks the policy rule that no agent can approve or merge a protected change. GitHub does not count the author's own approval, so the owner merges every pull request through the bypass of the default-branch ruleset. [Decision 0015](../decisions/0015-agents-work-through-a-separate-account.md) proposes a separate agent account, and the [how-to](../developer/how-to/protect-the-repository.md#give-agents-their-own-account) has not been run. [Decision 0009](../decisions/0009-agents-push-as-the-owner.md) records the exception. Ending the exception needs a separate account or app without administration permission.
+The default-branch ruleset of this repository requires no approval, so a pull request that changes a protected file merges without human review, and agents push as the owner. [Decision 0015](../decisions/0015-no-approval-gate-until-policy-bot.md) records the exception. Open: policy-bot, a GitHub App that posts a required check from a policy kept outside the repository, would restore approval for the protected paths. The design, the hosting and the pinning of the check to the app are not yet built or tested.
 
 ## No platform has loaded the package yet
 

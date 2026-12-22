@@ -35,7 +35,7 @@ Developer documents hold the procedures. `docs/knowledge/` holds the design and 
 | `docs/developer/README.md` | Where do I look? | What developing the repository involves, and a link to every other developer document and to `docs/knowledge/index.md`, each with one line that says when to read the document | Procedures | From the first increment |
 | `docs/developer/reference.md` | What does each Make target do? | Every Make target, standard and added: what the target does, when to run the target, what the target needs | Procedures, advice | From the first increment |
 | `docs/developer/how-to/set-up-environment.md` | How do I start developing? | Opening the devcontainer, or preparing a dedicated virtual machine, then `make install` and `make verify` | Teaching, rationale | From the first increment |
-| `docs/developer/how-to/protect-the-repository.md` | How do I protect the repository? | How to run `scripts/protect-repository.sh`, what the script sets, the scratch-branch check, and how to give agents their own account | Teaching, rationale | From the first increment |
+| `docs/developer/how-to/protect-the-repository.md` | How do I protect the repository? | How to run `scripts/protect-repository.sh`, what the script sets, and the scratch-branch check | Teaching, rationale | From the first increment |
 | `docs/developer/how-to/fix-<symptom>.md` | Why does the build, the test run or CI not work? | The symptom as the reader sees the symptom, the cause, the steps that fix the problem, how to tell that the fix worked | Problems that nobody has met | When a problem that the reader can fix has been met |
 
 ## Use cases

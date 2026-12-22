@@ -13,7 +13,7 @@ This repository builds and releases the agent skill `repo-way-of-working`. The s
 - **Keep the skill within the size caps.** `make lint` enforces the caps of `policy/skills.md`. Rationale: [decision 0001](docs/decisions/0001-split-skill-into-references.md).
 
 ## Exceptions
-- Agents push as the owner for now: [decision 0009](docs/decisions/0009-agents-push-as-the-owner.md).
+- No approval gate until policy-bot, and agents push as the owner: [decision 0015](docs/decisions/0015-no-approval-gate-until-policy-bot.md).
 
 ## Commands
 Make sets `PYTHONPATH` and runs Python through `uv`. Call `make` targets, never `python` directly. Run `DEDICATED_ENVIRONMENT=1 make install` only in a container or a dedicated virtual machine.
