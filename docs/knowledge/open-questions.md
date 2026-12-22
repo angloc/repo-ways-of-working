@@ -20,7 +20,7 @@ The `release` environment exists with no required reviewer, so the publish job o
 
 ## Agents push as the owner
 
-Until a separate agent identity exists, agents push as the owner, which breaks the policy rule that no agent can approve or merge a protected change. GitHub does not count the author's own approval, so the owner merges every pull request through the bypass of the default-branch ruleset. [Decision 0009](../decisions/0009-agents-push-as-the-owner.md) records the exception. Ending the exception needs a separate account or app without administration permission.
+Until a separate agent identity exists, agents push as the owner, which breaks the policy rule that no agent can approve or merge a protected change. GitHub does not count the author's own approval, so the owner merges every pull request through the bypass of the default-branch ruleset. [Decision 0015](../decisions/0015-agents-work-through-a-separate-account.md) proposes a separate agent account, and the [how-to](../developer/how-to/protect-the-repository.md#give-agents-their-own-account) has not been run. [Decision 0009](../decisions/0009-agents-push-as-the-owner.md) records the exception. Ending the exception needs a separate account or app without administration permission.
 
 ## No platform has loaded the package yet
 
