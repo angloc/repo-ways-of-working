@@ -1,20 +1,28 @@
 # Protect the repository
 
-Prerequisite: administration rights on `angloc/repo-ways-of-working`, and the GitHub CLI signed in (`gh auth status`).
+Prerequisite: administration rights on `angloc/repo-ways-of-working`, and a terminal in a clone of the repository. A Codespace or the devcontainer works. You need a browser once, to enter a code at github.com.
 
-1. Apply the default-branch ruleset: `gh api repos/angloc/repo-ways-of-working/rulesets --method POST --input .github/rulesets/default-branch.json`.
-2. Apply the tag ruleset: `gh api repos/angloc/repo-ways-of-working/rulesets --method POST --input .github/rulesets/tags.json`.
-3. Create the `release` environment with the owner as reviewer: `gh api repos/angloc/repo-ways-of-working/environments/release --method PUT --input - <<<"{\"reviewers\":[{\"type\":\"User\",\"id\":$(gh api users/angloc --jq .id)}]}"`.
-4. Make the default token read-only: `gh api repos/angloc/repo-ways-of-working/actions/permissions/workflow --method PUT -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false`.
-5. Turn on secret scanning with push protection: `gh api repos/angloc/repo-ways-of-working --method PATCH --input - <<<'{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}'`.
-6. Turn on private vulnerability reporting: `gh api repos/angloc/repo-ways-of-working/private-vulnerability-reporting --method PUT`.
+1. Check out the default branch and pull it. The script applies the ruleset files of the checkout.
+2. Run `bash scripts/protect-repository.sh`.
+3. If the script prints a link and a one-time code, open the link and enter the code. The script installs `gh` when `gh` is missing, and it ignores the token of the Codespace, which has no administration permission.
+4. Read the output. Each setting gets one line that starts `ok`, and the script ends with `All settings are in place`.
+5. Run `gh auth logout`. The login that the script created is stored in plain text in the Codespace.
+6. On a scratch branch, change `AGENTS.md` and open a pull request: the pull request must not merge without review by a code owner. Change `README.md` on another scratch branch: that pull request must not merge without one approval.
 
-Check each setting:
+The script is safe to run again. It sets:
 
-1. `gh api repos/angloc/repo-ways-of-working/rulesets --jq '.[].name'` lists `default branch` and `release tags`.
-2. `gh api repos/angloc/repo-ways-of-working/environments/release --jq '.protection_rules'` lists a required reviewer.
-3. On a scratch branch, change `AGENTS.md` and open a pull request: the pull request must not merge without review by a code owner. Change `README.md` on another scratch branch: that pull request must not merge without one approval.
+- the two rulesets of `.github/rulesets/`, updating a ruleset of the same name in place;
+- the `release` environment, with the person who runs the script as the required reviewer;
+- a read-only default token for workflows;
+- secret scanning with push protection;
+- private vulnerability reporting.
+
+It then reads every setting back and compares the setting with the repository files. A line that starts `FAIL` shows what GitHub holds and what the files expect, and the script exits with status 1.
+
+Run the script before the first tag. A tag run of the release workflow creates the `release` environment without a reviewer when the environment does not exist.
 
 The default-branch ruleset lists the repository administrator as a bypass actor for pull requests, as [decision 0009](../../decisions/0009-agents-push-as-the-owner.md) records. Remove the entry when a separate agent identity exists.
 
-Not verified: the commands need administration rights, and no administrator has run them from this repository yet.
+If a step fails, read the fix that matches the message: [Resource not accessible by integration](fix-resource-not-accessible-by-integration.md), [gh: command not found](fix-gh-command-not-found.md) or [no such file or directory](fix-ruleset-file-not-found.md).
+
+Not verified: `tests/scripts/test_protect_repository.py` runs the script against a fake `gh`, and no run against GitHub has happened yet. The scratch-branch check needs a person.

@@ -71,6 +71,14 @@ Caption: The tooling reads the skill; `packaging` and `doccheck` share the Markd
 * **Decision:** [0013](../decisions/0013-python-uv-tooling.md).
 * **Code:** [src/repoways/markdown/](../../src/repoways/markdown/)
 
+## protect-repository
+
+* **Hides:** the GitHub API calls, and the order and checks, that apply and confirm the repository settings of `policy/pull-request.md`: rulesets, the `release` environment, the workflow token, secret scanning and private vulnerability reporting.
+* **Role:** the one way to protect a repository. An administrator runs the script once in a Codespace, and again after a change to the ruleset files.
+* **Interface:** `scripts/protect-repository.sh [OWNER/NAME]`; exit status 0 when every setting matches the repository files, 1 otherwise. The file is an installed copy of `assets/templates/protect-repository.sh`.
+* **Decision:** [0014](../decisions/0014-bash-script-applies-repository-settings.md).
+* **Code:** [scripts/](../../scripts/)
+
 ## Release flow
 
 A tag starts the release workflow. The `validate` job runs `tagcheck`. The `build` job runs `make verify`, which packages once and tests the result, and uploads `dist/`. The `publish-github-release` job needs the `release` environment, which waits for a human reviewer, attests the files and creates the release.

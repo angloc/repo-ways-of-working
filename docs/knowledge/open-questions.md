@@ -12,11 +12,15 @@ The validator `skills-ref` is not on PyPI, and its README says that the validato
 
 ## Ruleset behaviour is partly untested
 
-Both rulesets are active on GitHub. The default-branch ruleset requires one approving review, because a count of 0 does not enforce `require_code_owner_review`. Open: whether the bypass entry of the default-branch ruleset lets the sole owner merge a pull request, and whether the tag ruleset limits `v*` tags to administrators. The scratch-branch check in [protect the repository](../developer/how-to/protect-the-repository.md) answers the first.
+Both rulesets are active on GitHub. The default-branch ruleset requires one approving review, because a count of 0 does not enforce `require_code_owner_review`. `scripts/protect-repository.sh` has run only against a fake `gh`, not against GitHub. Open: whether the script applies each setting on GitHub as the tests expect, whether the bypass entry of the default-branch ruleset lets the sole owner merge a pull request, and whether the tag ruleset limits `v*` tags to administrators. The scratch-branch check in [protect the repository](../developer/how-to/protect-the-repository.md) answers the second.
+
+## The release environment has no reviewer yet
+
+The `release` environment exists with no required reviewer, so the publish job of the release workflow runs without a human gate. Running `scripts/protect-repository.sh` sets the reviewer.
 
 ## Agents push as the owner
 
-Until a separate agent identity exists, agents push as the owner, which breaks the policy rule that no agent can approve or merge a protected change. [Decision 0009](../decisions/0009-agents-push-as-the-owner.md) records the exception. Ending the exception needs a separate account or app without administration permission.
+Until a separate agent identity exists, agents push as the owner, which breaks the policy rule that no agent can approve or merge a protected change. GitHub does not count the author's own approval, so the owner merges every pull request through the bypass of the default-branch ruleset. [Decision 0009](../decisions/0009-agents-push-as-the-owner.md) records the exception. Ending the exception needs a separate account or app without administration permission.
 
 ## No platform has loaded the package yet
 
@@ -40,7 +44,7 @@ Rule 12 of the documentation check ties the how-to of each use case to `docs/use
 
 ## The devcontainer image is not built in CI
 
-CI does not build the devcontainer image, and no build has run yet: the Docker daemon was not available when the repository was populated. A broken `Dockerfile` shows only when a developer opens the container.
+CI does not build the devcontainer image, and no build of the image is confirmed. The `github-cli` feature that adds `gh` has not been tried. A broken `Dockerfile` or feature shows only when a developer opens the container.
 
 ## Other languages have no documentation check
 

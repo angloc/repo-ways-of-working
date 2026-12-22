@@ -1,4 +1,5 @@
 {
   "name": "repo-ways-of-working",
-  "build": { "dockerfile": "Dockerfile", "context": ".." }
+  "build": { "dockerfile": "Dockerfile", "context": ".." },
+  "features": { "ghcr.io/devcontainers/features/github-cli:1": {} }
 }

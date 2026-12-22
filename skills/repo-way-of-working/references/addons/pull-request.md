@@ -25,7 +25,7 @@ Repository settings enforce this rule and the other rules of this policy:
 
 An agent never pushes as an identity that can approve or merge a change to a protected file, or change a ruleset. Give agents a separate account or app without administration permission. A repository whose agents still push as the owner records the interim as an exception (see below), with the bypass that the owner holds.
 
-No file sets these settings. An administrator applies them (`docs/developer/how-to/protect-the-repository.md` gives the commands), then confirms them on a scratch branch: a change to a protected file must not merge without review by a code owner, and a change to no protected file must not merge without one approval.
+`scripts/protect-repository.sh` applies these settings, reads each setting back and is safe to run again. An administrator runs the script (`docs/developer/how-to/protect-the-repository.md`) before the first tag, because the first run of the release workflow creates the `release` environment without a reviewer. The administrator then confirms the settings on a scratch branch: a change to a protected file must not merge without review by a code owner, and a change to no protected file must not merge without one approval.
 
 ## Decisions
 
