@@ -4,7 +4,7 @@ The angloc way of working, delivered as an agent skill. The skill installs one d
 
 ## Current state
 
-The skill text exists under `skills/repo-way-of-working/` at edition 0.2.1. No release exists yet, so none of the use cases in [use cases](docs/knowledge/use-cases.md) is delivered. The first release publishes `repo-way-of-working_<version>.zip`. No licence has been chosen.
+The skill is at edition 0.2.1. The only release so far is the pre-release `v0.2.0-rc.1`. The [user documents](docs/user/README.md) cover each delivered [use case](docs/knowledge/use-cases.md). No licence has been chosen.
 
 ## Check the repository
 
@@ -19,6 +19,7 @@ make verify
 
 ## Where to look
 
+* [User documents](docs/user/README.md) - How to install and use the skill.
 * [Developer documents](docs/developer/README.md) - How to set up, which Make targets exist, and how to protect the repository.
 * [Knowledge base](docs/knowledge/index.md) - The architecture, the tech stack and the open questions.
 * [Project plan](PROJECT_PLAN.md) - What comes next.
