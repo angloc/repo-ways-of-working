@@ -38,10 +38,6 @@ The grouped weekly updates in `.github/dependabot.yml` have not run. The syntax 
 
 The controls in the JavaScript profile (`.npmrc` settings) name settings and versions that were read from search results, not run. No repository tests them yet.
 
-## Where install documents belong
-
-Rule 12 of the documentation check ties the how-to of each use case to `docs/user/how-to/<id>.md`. The `install-skill` use case concerns installing, which the audience rules otherwise place under `docs/installer/`. Until the owner decides, the how-to sits under user documents.
-
 ## The devcontainer image is not built in CI
 
 CI does not build the devcontainer image, and no build of the image is confirmed. The `github-cli` feature that adds `gh` has not been tried. A broken `Dockerfile` or feature shows only when a developer opens the container.

@@ -4,7 +4,7 @@
 
 Benefit: A user can install the skill from one zip file and follow its procedures.
 Deliver:
-* Tag `v0.2.0-rc.1`, then `v0.2.0`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
+* Tag `v0.2.1-rc.1`, then `v0.2.1`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
 * User documents for each use case that the skill covers.
 * A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
 Docs: add docs/user/README.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
@@ -52,4 +52,5 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Open questions](doc
 * A script that shares build results between CI jobs, once the cumulative CI time exceeds about ten minutes.
 * Criteria for browser coverage.
 * A shared implementation of the documentation check for other languages.
+* An `evaluate` target that runs an agent on fixture tasks and checks the results, so that the how-tos of agent procedures can be verified (`policy/skills.md`).
 * The `audit-repo` use case, as a read-only comparison of a repository with the current edition.

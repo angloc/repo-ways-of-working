@@ -1,4 +1,4 @@
-Way-of-working edition: 0.2.0
+Way-of-working edition: 0.2.1
 
 # Development policy
 

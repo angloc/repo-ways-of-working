@@ -4,7 +4,7 @@ The angloc way of working, delivered as an agent skill. The skill installs one d
 
 ## Current state
 
-The skill text exists under `skills/repo-way-of-working/` at edition 0.2.0. No release exists yet, so none of the use cases in [use cases](docs/knowledge/use-cases.md) is delivered. The first release publishes `repo-way-of-working_<version>.zip`. No licence has been chosen.
+The skill text exists under `skills/repo-way-of-working/` at edition 0.2.1. No release exists yet, so none of the use cases in [use cases](docs/knowledge/use-cases.md) is delivered. The first release publishes `repo-way-of-working_<version>.zip`. No licence has been chosen.
 
 ## Check the repository
 
