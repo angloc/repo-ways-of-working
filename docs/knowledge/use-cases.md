@@ -12,7 +12,9 @@ A user adds the released zip to a chat platform or agent tool, so that the agent
 
 Motivation: The skill cannot be used before the skill is installed, so this use case comes first.
 
-Status: not yet built
+Status: delivered
+
+How-to: [Install the skill](../user/how-to/install-skill.md)
 
 ## set-up-new-repo: Set up a new repository
 
@@ -20,7 +22,9 @@ A user asks the agent to populate an empty repository with the policy, the docum
 
 Motivation: A new repository starts compliant, with the source documents refactored into the structure and the gaps in the sources reported.
 
-Status: not yet built
+Status: delivered
+
+How-to: [Set up a new repository](../user/how-to/set-up-new-repo.md)
 
 ## retrofit-existing-repo: Retrofit an existing repository
 
@@ -28,7 +32,9 @@ A user asks the agent to bring an existing repository to the current edition, tr
 
 Motivation: Repositories that predate the way of working need the same structure without losing content.
 
-Status: not yet built
+Status: delivered
+
+How-to: [Retrofit an existing repository](../user/how-to/retrofit-existing-repo.md)
 
 ## change-policy: Change the policy
 
@@ -36,7 +42,9 @@ A user changes the canonical text of the skill, raises the edition and releases 
 
 Motivation: The policy improves with use, and each change needs one place to be made and one number to identify the result.
 
-Status: not yet built
+Status: delivered
+
+How-to: [Change the policy](../user/how-to/change-policy.md)
 
 ## propagate-policy: Propagate a policy change
 
@@ -44,7 +52,9 @@ A user names repositories, and the agent opens one pull request in each reposito
 
 Motivation: Repositories stay in step with the policy, and only the repositories that the user names change.
 
-Status: not yet built
+Status: delivered
+
+How-to: [Propagate a policy change](../user/how-to/propagate-policy.md)
 
 ## audit-repo: Audit a repository
 
