@@ -1,6 +1,6 @@
 # Hashes detect local edits. Sources are compared byte for byte, for policy files and scripts.
 policy_hashes:
-  POLICY.md: f0ac58be709709034b7fbaf0345a5a2380e161e3284a60450304dc6974288e2c
+  POLICY.md: 0144467cf2265484efbfd3137132493b627a4feea1390a94afef656b1c6400b1
   policy/bash.md: 20c995fcd97c9962184d762b8af6dafaeb1a3e89196a76e7e3c7de7e5c5389f4
   policy/docs.md: 8a9adfd6b08d6596217b3a9255bb85657d5a662f3d373b4c00640bb9799c40a5
   policy/knowledge.md: a237c6f7df478ac58a349c7eaef5d87e0bb55199d4a86250c1bce6057a2a8659
