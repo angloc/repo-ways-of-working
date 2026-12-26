@@ -1,4 +1,4 @@
-FROM python:3.13@sha256:c755b9da2bbf247d2ee0b9ea65436657f28b6e16fe086a8f5a3db99eea1d46de
+FROM python:3.15@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3
 ENV DEDICATED_ENVIRONMENT=1
 WORKDIR /workspace
 COPY Makefile pyproject.toml uv.lock go.mod go.sum ./
