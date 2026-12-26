@@ -51,8 +51,8 @@ lint:
 vulnerability-check:
 	go run $(GOVULNCHECK) ./...
 
-# package builds every deliverable once, into dist/. Add the build commands
-# with the first deliverable.
+# package builds every deliverable once, into dist/. Only a repository with the
+# content type release has the target. Add the build commands of the deliverables.
 package:
 	rm -rf $(DIST)
 	mkdir -p $(DIST)

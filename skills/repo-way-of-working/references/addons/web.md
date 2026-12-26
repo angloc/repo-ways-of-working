@@ -1,6 +1,6 @@
 # Delivered pages
 
-Read before adding or changing pages, styles or browser code, or the tests for them. A repository installs this add-on only where the repository delivers a site or runs code in a browser. The JavaScript profile (`policy/javascript.md`) still governs the JavaScript.
+Read before adding or changing pages, styles or browser code, or the tests for them. The JavaScript profile (`policy/javascript.md`) still governs the JavaScript.
 
 A browser is a delivered interface (`POLICY.md` section 5). Test delivered pages in a real browser, against the packaged site in `dist/`.
 

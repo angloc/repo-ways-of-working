@@ -148,6 +148,12 @@ def test_rule_8_accepts_a_topic_directory(repo, put, edit, rules):
     assert rules() == set()
 
 
-def test_rule_8_platforms_required_when_dist_has_files(put, rules):
-    put("dist/x.zip", "x\n")
+def test_rule_8_concept_of_an_undeclared_content_type(declare, rules):
+    declare("code:python")
+    assert 8 in rules()
+
+
+def test_rule_8_platforms_required_with_release(add_platforms, repo, edit, rules):
+    add_platforms()
+    (repo / "docs/knowledge/platforms.md").unlink()
     assert 8 in rules()

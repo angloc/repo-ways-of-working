@@ -2,6 +2,8 @@
 
 Read POLICY.md.
 
+Content: code:python, product, release, skill
+
 ## Project
 This repository builds and releases the agent skill `repo-way-of-working`. The skill holds the canonical development policy and the procedures that install the policy into other repositories. The repository follows its own policy, so the root `POLICY.md` and `policy/` are installed copies of the skill text.
 
@@ -14,8 +16,6 @@ This repository builds and releases the agent skill `repo-way-of-working`. The s
 
 ## Exceptions
 - No approval gate until an external app enforces approval, and agents push as the owner: [decision 0015](docs/decisions/0015-no-approval-gate-until-policy-bot.md), [decision 0020](docs/decisions/0020-settle-expectations-before-protecting-the-gate.md).
-- One user how-to covers installation, with no installer documents or installer skill: [decision 0017](docs/decisions/0017-one-user-how-to-covers-installation.md).
-- No separate agent skill for users: [decision 0018](docs/decisions/0018-no-separate-agent-skill-for-users.md).
 
 ## Commands
 Make sets `PYTHONPATH` and runs Python through `uv`. Call `make` targets, never `python` directly. Run `DEDICATED_ENVIRONMENT=1 make install` only in a container or a dedicated virtual machine.

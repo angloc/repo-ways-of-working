@@ -58,7 +58,8 @@ def test_rule_11_path_not_permitted(put, edit, rules, rel):
         "docs/user/explanation.md",
     ],
 )
-def test_rule_11_permitted_path_linked_from_the_readme(put, edit, rules, rel):
+def test_rule_11_permitted_path_linked_from_the_readme(put, edit, declare, rules, rel):
+    declare("code:python, product, install")
     user_docs(put, edit)
     audience = rel.split("/")[1]
     put(rel, "# x\n" + HOWTO_END)

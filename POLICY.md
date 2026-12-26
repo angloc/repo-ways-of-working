@@ -1,22 +1,24 @@
-Way-of-working edition: 0.3.0
+Way-of-working edition: 0.4.0
 
 # Development policy
 
-This policy (`POLICY.md`) governs development in a GitHub repository built with Make. Every repository installs the same text verbatim, with one language profile in `policy/<language>.md` for each language. The first line of this file states the edition of the way of working (Semantic Versioning; the major number stays 0 until the way of working has a first stable edition). Add-ons in `policy/` hold task-specific rules. A repository installs only the add-ons that apply to the repository. Read the add-on before the task:
+This policy (`POLICY.md`) governs development in a GitHub repository built with Make. Every repository installs the same text verbatim, with one language profile in `policy/<language>.md` for each language. The first line of this file states the edition of the way of working (Semantic Versioning; the major number stays 0 until the way of working has a first stable edition). Add-ons in `policy/` hold task-specific rules. The line `Content:` in `AGENTS.md` declares the content types of the repository, and the content types decide which elements and add-ons the repository has (`policy/content.md`). A rule about an element applies only where the repository has the element. Read the add-on before the task:
 
 | Task | Read |
 | --- | --- |
+| Start a repository, or add or remove a content type | `policy/content.md` |
 | Open or review a pull request, record a decision, take an exception, change a protected file or a repository setting | `policy/pull-request.md` |
-| Change CI, the `package` target, `dist/`, a tag or a release | `policy/release.md` |
+| Change CI | `policy/ci.md` |
+| Change the `package` target, `dist/`, a tag or a release | `policy/release.md` (content type `release`) |
 | Add or change knowledge-base content or structure | `policy/knowledge.md` |
 | Add or change an audience document, or a use case | `policy/docs.md` |
-| Add or change pages, styles or browser code, or their tests | `policy/web.md` (installed only where the repository delivers pages or runs code in a browser) |
-| Add or change analytical work | `policy/rap.md` (installed only where `AGENTS.md` declares analytical scope) |
-| Add or change experimental research | `policy/research.md` (installed only where `AGENTS.md` declares experimental research, together with `policy/rap.md`) |
+| Add or change pages, styles or browser code, or their tests | `policy/web.md` (content type `pages`) |
+| Add or change analytical work | `policy/rap.md` (content type `analysis`) |
+| Add or change experimental research | `policy/research.md` (content type `experiment`) |
 
 The policy is normative. Where AGENTS.md or another document disagrees with the policy, the policy wins, except where an approved exception allows otherwise. AGENTS.md holds only what the policy lacks: the project description, project mandates and project-specific commands.
 
-A deliverable is anything that a release gives to users: a built file or image, or a publication (a deployed site, a pushed container image). The set of deliverables may be empty. An application is a deliverable that a user runs: a command-line program, a service or a site. Repository tooling that no release ships is not an application. The delivered interface is how users reach the deliverables: the command line, the public API or the pages. Rules that name an application apply only where the repository has one.
+A deliverable is anything that a release gives to users: a built file or image, or a publication (a deployed site, a pushed container image). An application is a deliverable that a user runs: a command-line program, a service or a site. Repository tooling that no release ships is not an application. The delivered interface is how users reach the deliverables: the command line, the public API or the pages.
 
 ## Purpose
 
@@ -80,7 +82,7 @@ A new version of a dependency waits three days after publication before a reposi
 
 Code, tests, documentation and project state must describe the same system. A change is incomplete if the change makes any of them materially false. Update all of them in the same commit. Use `wip/` for ephemeral material; never rely on `wip/` as project state, and never ship anything from `wip/`.
 
-Where a repository has an audience, the repository has a human document and an agent document for the audience:
+Each audience of the repository has a human document, and may have an agent document:
 
 | Audience | Human document | Agent document |
 | --- | --- | --- |
@@ -88,7 +90,7 @@ Where a repository has an audience, the repository has a human document and an a
 | Installer | `docs/installer/README.md` | `skills/<product>-install/SKILL.md` |
 | Developer | `docs/developer/` and `docs/knowledge/` | `AGENTS.md` |
 
-`<product>` is the name of the product. Names that the source documents of the repository give replace these paths. Create a document only when an increment first needs the document. Write each procedure once, in the human document. The agent document links to the procedure and adds only when to use the procedure and how to read the results.
+`<product>` is the name of the product. The developers always have both documents. The plan decides which agent skills the repository delivers to the other audiences. Names that the source documents of the repository give replace these paths. Create a document only when an increment first needs the document. Write each procedure once, in the human document. The agent document links to the procedure and adds only when to use the procedure and how to read the results.
 
 Update the README when user-visible behaviour or entry points change. The developer documents say how to start (open the devcontainer, or run `make install` in a dedicated virtual machine) and describe each Make target. Each audience document follows `policy/docs.md`. Update the knowledge base in the same change that makes a concept untrue. Update PROJECT_PLAN.md as section 8 requires.
 
@@ -112,7 +114,7 @@ Pin each tool version once. Where the ecosystem keeps an authoritative pin (the 
 
 `install` sets up the programs that every other target calls. `install` changes the machine, so `install` refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`. A developer never runs `install` on a personal host: work in the devcontainer, or in a dedicated virtual machine that provisioning sets up with `DEDICATED_ENVIRONMENT=1`. The base image of the devcontainer must provide `make`, `bash` and the package manager that `install` uses. `install` adds the toolchains of the secondary languages.
 
-`verify` never rewrites tracked files. `verify` is the union of five parts, and omits any part that the repository has nothing to check for: `check-format` (the formatter of the language profile, in check mode), `lint` (the linter, the static security rules and the type checks of the profile, and `zizmor` over `.github/`), `vulnerability-check`, `test` and `docs-check`. The parts are independent, so that CI runs each part as a job of its own (`policy/release.md`). `fmt` rewrites files. `test` runs `package`, then the module tests and the end-to-end tests that drive the deliverables in `dist/`, applies the timeout of the language profile, fails when the runner reports a skipped test, and applies the coverage floor of section 5. `docs-check` also runs `package`, because the check compares `dist/` with the `platforms` concept. `package` builds every deliverable once, into `dist/`. A missing tool or prerequisite fails the target. A skip never counts as success.
+`verify` never rewrites tracked files. `verify` is the union of five parts, and omits any part that the repository has nothing to check for: `check-format` (the formatter of the language profile, in check mode), `lint` (the linter, the static security rules and the type checks of the profile, and `zizmor` over `.github/`), `vulnerability-check`, `test` and `docs-check`. The parts are independent, so that CI runs each part as a job of its own (`policy/ci.md`). `fmt` rewrites files. `test` runs `package`, then the module tests and the end-to-end tests that drive the deliverables in `dist/`, applies the timeout of the language profile, fails when the runner reports a skipped test, and applies the coverage floor of section 5. `docs-check` also runs `package`, because the check compares `dist/` with the `platforms` concept. `package` builds every deliverable once, into `dist/`. A missing tool or prerequisite fails the target. A skip never counts as success.
 
 Suppress a finding of `lint` only at the place of the finding, with the name of the rule and the reason. Switch a rule off more widely only where the profile says so.
 
@@ -122,7 +124,7 @@ Each language in the repository has a profile, installed verbatim at `policy/<la
 
 A profile states the formatter and linter; the static security rules; the test runner, timeout and skipped-test report; the coverage command and the platform exclusion; platform test selection; the vulnerability check; the update delay (section 3); code layout, comments and shared test fixtures; the `install` bootstrap; and how `package` injects the application version. A profile marks an item that the language lacks as `none`. A profile that opens with `Scope: supporting scripts` covers scripts inside a repository whose tooling (checker, tag script, tests) is written in another language. For a language without a profile, propose a profile and confirm the profile with the user.
 
-Where the repository has an application, the tag is the one source of the application version. The application version is the tag without the leading `v`, verbatim (`1.2.3`, or `1.2.3-rc.1`). Each profile says how `package` injects the application version. An ecosystem-required normalisation applies to package metadata and file names only. A command-line application reports the application version for `--version`; another application reports the application version through a documented interface. A test builds the application with a known tag and asserts the reported version. Any other version number that a released deliverable shows or records (help output, metadata, an embedded file, a page) is the version of the tag without the leading `v`, and a test asserts each such number.
+Where the repository releases an application, the tag is the one source of the application version. The application version is the tag without the leading `v`, verbatim (`1.2.3`, or `1.2.3-rc.1`). Each profile says how `package` injects the application version. An ecosystem-required normalisation applies to package metadata and file names only. A command-line application reports the application version for `--version`; another application reports the application version through a documented interface. A test builds the application with a known tag and asserts the reported version. Any other version number that a released deliverable shows or records (help output, metadata, an embedded file, a page) is the version of the tag without the leading `v`, and a test asserts each such number.
 
 ## 8. Maintain a living plan
 
@@ -145,7 +147,7 @@ Increments have stable ids. Never renumber or reuse an id. Delete a finished inc
 
 Navigate by index. Start at `docs/knowledge/index.md`, or at the `Read first:` links of the current increment. Follow index entries to the concepts that the task needs, judging each concept by the description. Do not read the knowledge base wholesale.
 
-The knowledge base describes the current system and the approved design. Mark each capability that is designed but not built as "not yet built". Describe the current state, not edit history. Headings hold no dates, versions or years. The concepts `architecture`, `tech-stack`, `open-questions` and `use-cases` always exist; `platforms` exists where the set of deliverables is not empty.
+The knowledge base describes the current system and the approved design. Mark each capability that is designed but not built as "not yet built". Describe the current state, not edit history. Headings hold no dates, versions or years. `policy/content.md` says which concepts the repository has.
 
 `architecture` explains the role of each module in text and in Mermaid diagrams of structure and behaviour, and links to the code of each module (`policy/knowledge.md`).
 
