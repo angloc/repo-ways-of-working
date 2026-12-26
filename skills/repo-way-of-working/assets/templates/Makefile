@@ -1,12 +1,18 @@
 # Tool pins. The ecosystem pin (the toolchain line of go.mod) is not repeated here.
 STATICCHECK := honnef.co/go/tools/cmd/staticcheck@<version>
 GOVULNCHECK := golang.org/x/vuln/cmd/govulncheck@<version>
+GOSEC       := github.com/securego/gosec/v2/cmd/gosec@<version>
+# The checksum is of zizmor-x86_64-unknown-linux-gnu.tar.gz.
+ZIZMOR_VERSION := <version>
+ZIZMOR_SHA256  := <sha256>
 
 COVERAGE_FLOOR := 95
 VERSION_TAG    ?= v0.0.0
 VERSION        := $(VERSION_TAG:v%=%)
 DIST           := dist
 BUILD          := build
+
+export PATH := $(HOME)/.local/bin:$(PATH)
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -25,6 +31,10 @@ install:
 		sudo=; if [ "$$(id -u)" != 0 ]; then sudo=sudo; fi; \
 		$$sudo apt-get update && $$sudo apt-get install -y --no-install-recommends jq; \
 	fi
+	@mkdir -p $(BUILD) $(HOME)/.local/bin
+	curl -fsSL -o $(BUILD)/zizmor.tar.gz https://github.com/zizmorcore/zizmor/releases/download/v$(ZIZMOR_VERSION)/zizmor-x86_64-unknown-linux-gnu.tar.gz
+	echo "$(ZIZMOR_SHA256)  $(BUILD)/zizmor.tar.gz" | sha256sum --check --quiet
+	tar -xzf $(BUILD)/zizmor.tar.gz -C $(HOME)/.local/bin zizmor
 	go mod download
 
 verify: check-format lint vulnerability-check test docs-check
@@ -35,6 +45,8 @@ check-format:
 lint:
 	go vet ./...
 	go run $(STATICCHECK) ./...
+	go run $(GOSEC) -quiet ./...
+	zizmor --offline --no-progress .github
 
 vulnerability-check:
 	go run $(GOVULNCHECK) ./...

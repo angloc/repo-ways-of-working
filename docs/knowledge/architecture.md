@@ -79,6 +79,28 @@ Caption: The tooling reads the skill; `packaging` and `doccheck` share the Markd
 * **Decision:** [0014](../decisions/0014-bash-script-applies-repository-settings.md).
 * **Code:** [scripts/](../../scripts/)
 
+## Trust boundaries
+
+### Released skill to the agent of a user
+
+* **Crosses:** the skill text, which an agent follows with the permissions of the user, and the settings script, which the user runs as an administrator.
+* **Risk:** a changed zip makes the agent or the script act against the user.
+* **Control:** the publish job attests the checksums of the files that `build` tested.
+* **Checked by:** no test. A user can compare the zip with `SHA256SUMS` and verify the attestation.
+
+### Settings script to the GitHub settings
+
+* **Crosses:** the login of an administrator, which can change every setting of the repository.
+* **Risk:** the script applies a weaker setting, or reports a weaker setting as correct.
+* **Control:** the script stops without administration rights, ignores the integration token and reads settings back. The read-back does not compare every parameter ([open question](open-questions.md#ruleset-behaviour-is-partly-untested)).
+* **Tested by:** `tests/scripts/test_protect_repository.py`, against a fake `gh`.
+
+### Pull request to the protected files
+
+* **Crosses:** changes from an agent that pushes as the owner.
+* **Risk:** a change weakens the policy, the checks or the release.
+* **Control:** none beyond the `ci` check, which the same pull request can change ([open question](open-questions.md#no-approval-gate-on-protected-files)). This departs from the policy ([decision 0015](../decisions/0015-no-approval-gate-until-policy-bot.md)).
+
 ## Release flow
 
 A tag starts the release workflow. The `validate` job runs `tagcheck`. The `build` job runs `make verify`, which packages once and tests the result, and uploads `dist/`. The `publish-github-release` job needs the `release` environment, which waits for a human reviewer, attests the files and creates the release.

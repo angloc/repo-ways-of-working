@@ -1,0 +1,5 @@
+rules:
+  # Matches the three-day wait of POLICY.md section 3.
+  dependabot-cooldown:
+    config:
+      days: 3

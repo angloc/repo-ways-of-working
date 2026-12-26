@@ -35,6 +35,7 @@ The files in `assets/templates/` are starting files, not verbatim copies. Fill t
 | `ci.yml` | `.github/workflows/ci.yml` |
 | `release.yml` | `.github/workflows/release.yml` |
 | `dependabot.yml` | `.github/dependabot.yml` |
+| `zizmor.yml` | `.github/zizmor.yml` |
 | `CODEOWNERS` | `.github/CODEOWNERS` |
 | `ruleset-default-branch.json` | `.github/rulesets/default-branch.json` |
 | `ruleset-tags.json` | `.github/rulesets/tags.json` |
@@ -117,7 +118,7 @@ Read POLICY.md.
 
 Omit `## Commands` when empty.
 
-**Knowledge base.** Create `architecture`, `tech-stack`, `open-questions`, `use-cases` always. Write `use-cases` from the list that the user confirmed in Step 1b. Source silent on tech stack: inspect repository, propose tech stack, confirm with user. Root `index.md` body records provenance once: source document name, version, date (`unknown` where the source gives none). Source documents not committed.
+**Knowledge base.** Create `architecture`, `tech-stack`, `open-questions`, `use-cases` always. Write `use-cases` from the list that the user confirmed in Step 1b. Write the section `Trust boundaries` of `architecture` from the sources and the answers of Step 1b. Source silent on tech stack: inspect repository, propose tech stack, confirm with user. Root `index.md` body records provenance once: source document name, version, date (`unknown` where the source gives none). Source documents not committed.
 
 **Decision records.** Number in source order. Keep status the source shows. Source does not settle status: ask user. Never mark a record `Accepted` without evidence. Date in Context: decision date from source, or `unknown`.
 
@@ -125,7 +126,7 @@ Omit `## Commands` when empty.
 
 ## Step 4: Write the mechanics
 
-Read `policy/release.md`, `policy/pull-request.md`, `policy/docs.md` and the installed profile of each repository language first. Create from the files in `assets/templates/` (second table), filling the placeholders (repository name, default branch, base image, tool versions): `.gitignore`, `.gitattributes`, `.devcontainer/`, Makefile, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`, `scripts/protect-repository.sh`. Add `shellcheck` to the `install` and `lint` targets of the Makefile (Bash profile). Adapt Makefile, ci.yml and release.yml to the languages of the repository, using the installed profiles. Add `.env.example` only if the application reads settings from the environment, with one entry for each setting. Build the tag script (`policy/release.md`) and the documentation check (`references/docs-check-spec.md`). Create `release.yml`, the tag script and `make package` even when the set of deliverables is empty. Create `.github/CODEOWNERS` and the two ruleset definitions from the templates. Write the developer documents (`policy/docs.md`) for the Makefile and the devcontainer, including `docs/developer/how-to/protect-the-repository.md`: how to run `scripts/protect-repository.sh`, which applies each repository setting of `policy/pull-request.md` and reads the setting back, and the scratch-branch check. Pin action versions to current commit SHAs and tool versions to current releases.
+Read `policy/release.md`, `policy/pull-request.md`, `policy/docs.md` and the installed profile of each repository language first. Create from the files in `assets/templates/` (second table), filling the placeholders (repository name, default branch, base image with the digest, tool versions and checksums): `.gitignore`, `.gitattributes`, `.devcontainer/`, Makefile, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`, `.github/zizmor.yml`, `scripts/protect-repository.sh`. Add `shellcheck` to the `install` and `lint` targets of the Makefile (Bash profile). Where Python is a language of the repository, install `zizmor` as a locked development dependency in place of the download. Adapt Makefile, ci.yml and release.yml to the languages of the repository, using the installed profiles. Add `.env.example` only if the application reads settings from the environment, with one entry for each setting. Build the tag script (`policy/release.md`) and the documentation check (`references/docs-check-spec.md`). Create `release.yml`, the tag script and `make package` even when the set of deliverables is empty. Create `.github/CODEOWNERS` and the two ruleset definitions from the templates. Write the developer documents (`policy/docs.md`) for the Makefile and the devcontainer, including `docs/developer/how-to/protect-the-repository.md`: how to run `scripts/protect-repository.sh`, which applies each repository setting of `policy/pull-request.md` and reads the setting back, and the scratch-branch check. Pin action versions to current commit SHAs and tool versions to current releases.
 
 Build the documentation check and the tag script test-first (`POLICY.md` section 2).
 

@@ -20,7 +20,8 @@ The manifests (`pyproject.toml`, `uv.lock`) and the Makefile hold versions and d
 * **PyYAML.** Reads YAML frontmatter and the configuration of the documentation check.
 * **skills-ref.** The reference validator of the Agent Skills specification, taken from a pinned commit because PyPI does not carry the validator. Its README calls the validator a demonstration ([open question](open-questions.md#skills-ref-is-a-demonstration)).
 * **Bash and shellcheck.** One supporting script applies the repository settings ([decision 0014](../decisions/0014-bash-script-applies-repository-settings.md)). The script needs only `gh`, and `shellcheck` lints the script.
-* **ruff.** Formats and lints.
+* **ruff.** Formats, lints and applies the static security rules.
+* **zizmor.** Checks the workflows, the Dependabot configuration and the templates for security faults ([decision 0019](../decisions/0019-security-rules-extend-the-existing-policy.md)).
 * **pytest, pytest-timeout and coverage.py.** Run the tests with a timeout, and measure statement coverage.
 * **pip-audit.** Checks the locked dependencies for known vulnerabilities.
 * **jq.** The tests of the script use `jq` to evaluate the filters that the script passes to `gh`.
@@ -30,6 +31,6 @@ The manifests (`pyproject.toml`, `uv.lock`) and the Makefile hold versions and d
 * **GNU Make.** The one interface for developers, agents and CI.
 * **GitHub Actions.** CI and the release workflow, with every action pinned to a commit SHA.
 * **GitHub artifact attestations.** Provenance for released files.
-* **Dependabot.** Weekly grouped update pull requests for the actions and for the Python dependencies.
+* **Dependabot.** Weekly grouped update pull requests for the actions, the base image and the Python dependencies.
 * **Devcontainer on the official `python` image, with the GitHub CLI.** The place where developers run `make install`. The `github-cli` devcontainer feature adds `gh`.
 * **GitHub CLI (`gh`).** Calls the GitHub API from the settings script and from the developer documents.

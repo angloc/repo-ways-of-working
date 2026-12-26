@@ -1,4 +1,4 @@
-FROM python:3.13
+FROM python:3.13@sha256:c755b9da2bbf247d2ee0b9ea65436657f28b6e16fe086a8f5a3db99eea1d46de
 ENV DEDICATED_ENVIRONMENT=1
 WORKDIR /workspace
 COPY Makefile pyproject.toml uv.lock ./
