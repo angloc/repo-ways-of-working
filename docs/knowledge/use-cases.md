@@ -46,6 +46,14 @@ Motivation: Repositories stay in step with the policy, and only the repositories
 
 Status: not yet built
 
+## check-repo: Check a repository
+
+A user runs `doccheck` on a repository, usually through `make docs-check`, and gets the documentation rules that the repository breaks.
+
+Motivation: Every repository follows the same rules without its own copy of the check, and a local edit of the policy shows.
+
+Status: not yet built
+
 ## audit-repo: Audit a repository
 
 A user asks the agent to compare a repository with the current edition and to report the differences, without changing any file.

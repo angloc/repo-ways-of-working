@@ -1,4 +1,4 @@
-Way-of-working edition: 0.4.0
+Way-of-working edition: 0.5.0
 
 # Development policy
 
@@ -114,7 +114,7 @@ Pin each tool version once. Where the ecosystem keeps an authoritative pin (the 
 
 `install` sets up the programs that every other target calls. `install` changes the machine, so `install` refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`. A developer never runs `install` on a personal host: work in the devcontainer, or in a dedicated virtual machine that provisioning sets up with `DEDICATED_ENVIRONMENT=1`. The base image of the devcontainer must provide `make`, `bash` and the package manager that `install` uses. `install` adds the toolchains of the secondary languages.
 
-`verify` never rewrites tracked files. `verify` is the union of five parts, and omits any part that the repository has nothing to check for: `check-format` (the formatter of the language profile, in check mode), `lint` (the linter, the static security rules and the type checks of the profile, and `zizmor` over `.github/`), `vulnerability-check`, `test` and `docs-check`. The parts are independent, so that CI runs each part as a job of its own (`policy/ci.md`). `fmt` rewrites files. `test` runs `package`, then the module tests and the end-to-end tests that drive the deliverables in `dist/`, applies the timeout of the language profile, fails when the runner reports a skipped test, and applies the coverage floor of section 5. `docs-check` also runs `package`, because the check compares `dist/` with the `platforms` concept. `package` builds every deliverable once, into `dist/`. A missing tool or prerequisite fails the target. A skip never counts as success.
+`verify` never rewrites tracked files. `verify` is the union of five parts, and omits any part that the repository has nothing to check for: `check-format` (the formatter of the language profile, in check mode), `lint` (the linter, the static security rules and the type checks of the profile, and `zizmor` over `.github/`), `vulnerability-check`, `test` and `docs-check`. The parts are independent, so that CI runs each part as a job of its own (`policy/ci.md`). `fmt` rewrites files. `test` runs `package`, then the module tests and the end-to-end tests that drive the deliverables in `dist/`, applies the timeout of the language profile, fails when the runner reports a skipped test, and applies the coverage floor of section 5. `docs-check` runs `package`, then `doccheck`, the documentation check of the same edition as `POLICY.md`, which compares `dist/` with the `platforms` concept. `package` builds every deliverable once, into `dist/`. A missing tool or prerequisite fails the target. A skip never counts as success.
 
 Suppress a finding of `lint` only at the place of the finding, with the name of the rule and the reason. Switch a rule off more widely only where the profile says so.
 

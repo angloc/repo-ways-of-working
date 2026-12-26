@@ -4,24 +4,25 @@
 
 Benefit: A user can install the skill from one zip file and follow its procedures.
 Deliver:
-* Tag `v0.4.0-rc.1`, then `v0.4.0`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
+* Tag `v0.5.0-rc.1`, then `v0.5.0`, with `repo-way-of-working_<version>.zip`, `doccheck_<version>_linux_amd64` and `SHA256SUMS` on the release.
 * User documents for each use case that the skill covers.
 * A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
-Docs: add docs/user/README.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
-Use cases: install-skill, set-up-new-repo, retrofit-existing-repo, change-policy, propagate-policy
-Publishes: the skill package `repo-way-of-working_<version>.zip`, with `SHA256SUMS`
+Docs: add docs/user/README.md, add docs/user/reference.md, add docs/user/how-to/check-repo.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
+Use cases: install-skill, set-up-new-repo, retrofit-existing-repo, change-policy, propagate-policy, check-repo
+Publishes: the skill package `repo-way-of-working_<version>.zip` and `doccheck_<version>_linux_amd64`, with `SHA256SUMS`
 Acceptance:
-* The release candidate publishes a pre-release that holds the zip and `SHA256SUMS`, with a provenance attestation.
+* The release candidate publishes a pre-release that holds the zip, `doccheck` and `SHA256SUMS`, with a provenance attestation.
 * `make verify` passes, and the first line of the packaged `references/policy.md` equals the tag version.
-* Each of the five use cases has its how-to and the status `delivered`.
+* Each of the six use cases has its how-to and the status `delivered`.
 * The evaluation on a platform is recorded.
+* A repository in another language runs the released `doccheck` through `make docs-check`.
 Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/knowledge/platforms.md), [Use cases](docs/knowledge/use-cases.md)
 
 ## dev-image: Publish the shared development image
 
 Benefit: A developer in any repository starts from a prebuilt image, so set-up takes minutes less.
 Deliver:
-* An image for amd64 as a manifest list, tagged with the edition (0.5.0), pinned by digest in the devcontainers, with `install` already run.
+* An image for amd64 as a manifest list, tagged with the edition (0.6.0), pinned by digest in the devcontainers, with `install` already run.
 * Devcontainers that build from the image.
 Docs: change docs/developer/how-to/set-up-environment.md
 Use cases: none
@@ -56,6 +57,5 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Open questions](doc
 * Switch the vulnerability check to `uv audit` when uv no longer marks the command as a preview.
 * A script that shares build results between CI jobs, once the cumulative CI time exceeds about ten minutes.
 * Criteria for browser coverage.
-* A shared implementation of the documentation check for other languages.
 * An `evaluate` target that runs an agent on fixture tasks and checks the results, so that the how-tos of agent procedures can be verified (`policy/skills.md`).
 * The `audit-repo` use case, as a read-only comparison of a repository with the current edition.

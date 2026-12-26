@@ -14,7 +14,7 @@ Each dependency update, and each weekly group of minor and patch updates, is an 
 
 ## Protected files
 
-These files decide what the policy, CI and releases do: `POLICY.md`, `policy/`, `AGENTS.md`, the `Makefile`, `.github/` (workflows, `CODEOWNERS`, ruleset definitions, `dependabot.yml`) and the configuration of the documentation check. `.github/CODEOWNERS` names a human owner for each of them. A pull request that changes a protected file merges only after review by one of those owners.
+These files decide what the policy, CI and releases do: `POLICY.md`, `policy/`, `AGENTS.md`, the `Makefile` and `.github/` (workflows, `CODEOWNERS`, ruleset definitions, `dependabot.yml`). `.github/CODEOWNERS` names a human owner for each of them. A pull request that changes a protected file merges only after review by one of those owners.
 
 Repository settings enforce this rule and the other rules of this policy:
 
