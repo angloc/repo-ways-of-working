@@ -9,10 +9,20 @@ Architecture: docs/knowledge/architecture.md#doccheck
 
 from pathlib import Path
 
-from repoways.doccheck import audience, decisions, dist, knowledge, links, plan, policy, usecases
+from repoways.doccheck import (
+    audience,
+    content,
+    decisions,
+    dist,
+    knowledge,
+    links,
+    plan,
+    policy,
+    usecases,
+)
 from repoways.doccheck.common import Context
 
-RULE_MODULES = (knowledge, links, plan, decisions, dist, policy, audience, usecases)
+RULE_MODULES = (knowledge, links, plan, decisions, dist, policy, audience, usecases, content)
 
 
 def check(root: Path, dist: Path, version: str) -> list[str]:

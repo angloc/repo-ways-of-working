@@ -7,7 +7,7 @@ description: "Set up a new repository with the angloc way of working and refacto
 
 Two procedures. Procedure A: populate new, empty repository and refactor all existing project documentation (specs, notes, drafts) into the angloc structure. Procedure B: change the policy and propagate the change.
 
-The canonical text sits in files beside this file. Paths in this file are relative to the directory that holds this file. Read `references/policy.md` before either procedure. Read any other file only when a step names the file, or when `POLICY.md` says to read the file. Do not read the whole set.
+The canonical text sits in files beside this file. Paths in this file are relative to the directory that holds this file. Read `references/policy.md` and `references/addons/content.md` before either procedure. Read any other file only when a step names the file, or when `POLICY.md` says to read the file. Do not read the whole set.
 
 ## Files that the procedures install verbatim
 
@@ -16,14 +16,14 @@ Copy each file with `cp`. Never retype, paraphrase or edit an installed copy.
 | Source file | Installed as | Install |
 | --- | --- | --- |
 | `references/policy.md` | `POLICY.md` | Always. The policy is the core: rules for every commit. The policy opens with the purpose, and the first line records the edition of the way of working. |
-| `references/addons/<name>.md` | `policy/<name>.md` | `docs`, `knowledge`, `pull-request` and `release` always. `web` only where the repository delivers pages or runs code in a browser. `rap` only for a project with analytical scope (section Analytical projects). `research` only where the scope includes experimental research, together with `rap`. Add-ons hold rules for one task. `POLICY.md` says when to read each add-on. |
-| `references/profiles/<language>.md` | `policy/<language>.md` | One file for each language of the repository: `go`, `python`, `javascript`, `rust`, `bash` or `powershell`. Also `bash` in every repository, for `scripts/protect-repository.sh`. Also `skills` for each repository that delivers agent skills, which includes each repository with a user or installer audience (`POLICY.md` section 4). |
+| `references/addons/<name>.md` | `policy/<name>.md` | The files that `references/addons/content.md` gives for the base set and the content types of the repository. Add-ons hold rules for one task. `POLICY.md` says when to read each add-on. |
+| `references/profiles/<language>.md` | `policy/<language>.md` | As the row above. Profiles exist for `go`, `python`, `javascript`, `rust`, `bash`, `powershell` and `skills`. |
 
 ## Files that the procedures use to build repository files
 
 `references/docs-check-spec.md` specifies the documentation check that Procedure A builds.
 
-The files in `assets/templates/` are starting files, not verbatim copies. Fill the placeholders and adapt the file to the repository, then write the file at the path in the second column. `protect-repository.sh` has no placeholders: copy the file verbatim and make the file executable.
+The files in `assets/templates/` are starting files, not verbatim copies. Fill the placeholders and adapt the file to the repository, then write the file at the path in the second column. Leave out a file that the content types do not require. `protect-repository.sh` has no placeholders: copy the file verbatim and make the file executable.
 
 | File in `assets/templates/` | Written to |
 | --- | --- |
@@ -49,11 +49,13 @@ User prefers consultation to assumption. Ambiguous: ask. Suggestions welcome. Ad
 
 Collect before starting: source documents (read each source document in full), repository owner and name, implementation language(s) and the main language (the main language sets the base image of the devcontainer), licence wanted or not (never invent a licence). Ask for anything missing.
 
-Ask which target platforms exist, and which target platforms CI cannot test. Do not assume. Record the answers in `architecture` until the first deliverable creates `platforms`. `Publishes:` lines name deliverables only.
+Propose the content types (`references/addons/content.md`) from the sources, with the reason for each type, and ask user to confirm. Declare a type only when the repository will have the content after Procedure A. A later increment brings a later type.
+
+For a project with a product, ask which target platforms exist, and which target platforms CI cannot test. Do not assume. Record the answers in `architecture` until the type `release` brings `platforms`. `Publishes:` lines name deliverables only.
 
 Ask for the GitHub login of each code owner (`policy/pull-request.md`), and for the identity that agents push as. If agents push as a code owner, record the interim as an exception.
 
-Do not ask for deliverables. The set may be empty and is not fixed in advance; each deliverable arrives with the increment that publishes the deliverable (`policy/release.md`). The `platforms` concept arrives with the first deliverable.
+Do not ask for deliverables. The set is not fixed in advance; each deliverable arrives with the increment that publishes the deliverable.
 
 ## Step 1: Assign every source passage
 
@@ -63,7 +65,7 @@ Do not ask for deliverables. The set may be empty and is not fixed in advance; e
 | `PROJECT_PLAN.md` | Ordered increments and deferred work. |
 | `docs/knowledge/` | Current-state and approved-design reference: architecture, tech stack, evidence, open questions and risks, glossary, appendices, use cases. Design reference for developers goes here. |
 | `docs/decisions/` | Source passages recording a choice and the reasons. The resulting current rule stays in knowledge. |
-| Audience documents | Procedures and reference for users, installers and developers (`POLICY.md` section 4, `policy/docs.md`). Only audiences the project has. |
+| Audience documents | Procedures and reference for users, installers and developers (`POLICY.md` section 4, `policy/docs.md`). Only the audiences of the content types. |
 | `README.md` | What project is, current capabilities and entry points, how to run `make verify`, pointers. |
 
 Build table, one row per source heading: heading, destination file(s), new concept name. A heading may map to several destinations. Give each block of unheaded text a row. Split a heading of mixed content (requirements, rationale, status) into one row for each kind. Mark each passage the policy drops: deprecated material, superseded briefings, dated status, edit history.
@@ -106,6 +108,8 @@ Every plan increment needs a `Publishes:` line. Take the line from the source wh
 
 Read POLICY.md.
 
+Content: <content types, or none>
+
 ## Project
 <what project is, three sentences>
 
@@ -118,7 +122,7 @@ Read POLICY.md.
 
 Omit `## Commands` when empty.
 
-**Knowledge base.** Create `architecture`, `tech-stack`, `open-questions`, `use-cases` always. Write `use-cases` from the list that the user confirmed in Step 1b. Write the section `Trust boundaries` of `architecture` from the sources and the answers of Step 1b. Source silent on tech stack: inspect repository, propose tech stack, confirm with user. Root `index.md` body records provenance once: source document name, version, date (`unknown` where the source gives none). Source documents not committed.
+**Knowledge base.** Create the concepts that the content types require. Write `use-cases` from the list that the user confirmed in Step 1b. Write the section `Trust boundaries` of `architecture` from the sources and the answers of Step 1b. Source silent on tech stack: inspect repository, propose tech stack, confirm with user. Root `index.md` body records provenance once: source document name, version, date (`unknown` where the source gives none). Source documents not committed.
 
 **Decision records.** Number in source order. Keep status the source shows. Source does not settle status: ask user. Never mark a record `Accepted` without evidence. Date in Context: decision date from source, or `unknown`.
 
@@ -126,7 +130,7 @@ Omit `## Commands` when empty.
 
 ## Step 4: Write the mechanics
 
-Read `policy/release.md`, `policy/pull-request.md`, `policy/docs.md` and the installed profile of each repository language first. Create from the files in `assets/templates/` (second table), filling the placeholders (repository name, default branch, base image with the digest, tool versions and checksums): `.gitignore`, `.gitattributes`, `.devcontainer/`, Makefile, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`, `.github/zizmor.yml`, `scripts/protect-repository.sh`. Add `shellcheck` to the `install` and `lint` targets of the Makefile (Bash profile). Where Python is a language of the repository, install `zizmor` as a locked development dependency in place of the download. Adapt Makefile, ci.yml and release.yml to the languages of the repository, using the installed profiles. Add `.env.example` only if the application reads settings from the environment, with one entry for each setting. Build the tag script (`policy/release.md`) and the documentation check (`references/docs-check-spec.md`). Create `release.yml`, the tag script and `make package` even when the set of deliverables is empty. Create `.github/CODEOWNERS` and the two ruleset definitions from the templates. Write the developer documents (`policy/docs.md`) for the Makefile and the devcontainer, including `docs/developer/how-to/protect-the-repository.md`: how to run `scripts/protect-repository.sh`, which applies each repository setting of `policy/pull-request.md` and reads the setting back, and the scratch-branch check. Pin action versions to current commit SHAs and tool versions to current releases.
+Read `policy/ci.md`, `policy/pull-request.md`, `policy/docs.md`, the installed profile of each repository language and, for the type `release`, `policy/release.md` first. Create from the files in `assets/templates/` (second table), filling the placeholders (repository name, default branch, base image with the digest, tool versions and checksums): `.gitignore`, `.gitattributes`, `.devcontainer/`, Makefile, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`, `.github/zizmor.yml`, `scripts/protect-repository.sh`. Add `shellcheck` to the `install` and `lint` targets of the Makefile (Bash profile). Where Python is a language of the repository, install `zizmor` as a locked development dependency in place of the download. Adapt Makefile, ci.yml and release.yml to the languages of the repository, using the installed profiles. Add `.env.example` only if the application reads settings from the environment, with one entry for each setting. Build the documentation check (`references/docs-check-spec.md`) and, for the type `release`, the tag script (`policy/release.md`). Without the type `release`, leave the target `package` out of the Makefile and out of the prerequisites of `test` and `docs-check`. Create `.github/CODEOWNERS` and the two ruleset definitions from the templates. Write the developer documents (`policy/docs.md`) for the Makefile and the devcontainer, including `docs/developer/how-to/protect-the-repository.md`: how to run `scripts/protect-repository.sh`, which applies each repository setting of `policy/pull-request.md` and reads the setting back, and the scratch-branch check. Pin action versions to current commit SHAs and tool versions to current releases.
 
 Build the documentation check and the tag script test-first (`POLICY.md` section 2).
 
@@ -134,17 +138,17 @@ Build the documentation check and the tag script test-first (`POLICY.md` section
 
 - documentation check has a valid fixture and an invalid fixture for each rule of the specification; each invalid fixture goes red; real repository goes green;
 - `make install` refuses to run without a marker of the dedicated environment, and runs with `DEDICATED_ENVIRONMENT=1`; the devcontainer image builds;
-- tag script has tests for a valid tag, a valid release-candidate tag, a tag that fails the regular expression, and a tag that breaks the version mapping of the language profile.
+- for the type `release`, tag script has tests for a valid tag, a valid release-candidate tag, a tag that fails the regular expression, and a tag that breaks the version mapping of the language profile.
 
 ## Step 5: Verify and hand over
 
-In a dedicated environment, run `make install` and `make verify` from clean clone. Push the work. An empty remote has no base branch: push the first commit to the default branch, and use pull requests for later changes. Then ask the user to run `scripts/protect-repository.sh` as an administrator before the first tag (a tag run creates the `release` environment without a reviewer), and to confirm on a scratch branch that a change to a protected file cannot merge without review by a code owner. Confirm CI reports `ci` green. With user's agreement, push an `-rc.1` tag on the head commit of the default branch or of an open pull request; confirm `release.yml` produces a pre-release holding the deliverables so far and, where `dist/` has files, `SHA256SUMS`. Deleting the test tag and pre-release is user's decision.
+In a dedicated environment, run `make install` and `make verify` from clean clone. Push the work. An empty remote has no base branch: push the first commit to the default branch, and use pull requests for later changes. Then ask the user to run `scripts/protect-repository.sh` as an administrator before the first tag (a tag run creates the `release` environment without a reviewer), and to confirm on a scratch branch that a change to a protected file cannot merge without review by a code owner. Confirm CI reports `ci` green. For the type `release`, with user's agreement, push an `-rc.1` tag on the head commit of the default branch or of an open pull request; confirm `release.yml` produces a pre-release holding the deliverables and `SHA256SUMS`. Deleting the test tag and pre-release is user's decision.
 
 Then tell user: what moved where (Step 1 table), dropped passages, open questions carried over, increments whose deliverables are still open questions, what is left for user (licence, the repository settings of `policy/pull-request.md`, secrets, the identity of agents).
 
 # Analytical projects
 
-Apply these additions to Procedure A for a project with analytical scope, and to Procedure B for a change to the `rap` or `research` add-on. The Step 1 mapping holds the scope and the open questions for confirmation.
+Apply these additions to Procedure A for a project with the content type `analysis`, and to Procedure B for a change to the `rap` or `research` add-on. The Step 1 mapping holds the scope and the open questions for confirmation.
 
 ## Additions to Procedure A
 
@@ -152,7 +156,7 @@ During Inputs, identify the analytical outputs and the steps that produce them. 
 
 Use existing project names and documents where they serve the same purpose. Add destinations only when needed. Map aims and reproduction instructions to README or the operator guide, current methods and boundaries to knowledge, assurance to docs/quality/, research plans and protocols to docs/research/, executable configurations to config/, input descriptions to data/, evidence manifests to outputs/ and reproducible reports to reports/. Retain bibliographic keys in one source such as references.bib. Generate repeated appendices from that source. Preserve original frozen protocols, negative results, provenance, amendments and signed reviews as evidence. Do not discard them as dated history or rewrite them to describe a later method. Respect access rights when deciding which originals to store externally.
 
-In Step 2 install `references/addons/rap.md` as `policy/rap.md` only for a project with analytical scope, and `references/addons/research.md` as `policy/research.md` only where the scope includes experimental research. Identify the applicable workflows and any experimental subset in AGENTS.md and link to the quality specification. In Step 3 record responsibilities, outstanding checks and the work needed to close gaps. Never infer completed review or authorisation. For Step 4 use the supplementary checks below. In Step 5 report which routes and inputs were actually exercised, the scope of independent reproduction, remaining manual work and limitations.
+Identify the applicable workflows and any experimental subset in AGENTS.md and link to the quality specification. In Step 3 record responsibilities, outstanding checks and the work needed to close gaps. Never infer completed review or authorisation. For Step 4 use the supplementary checks below. In Step 5 report which routes and inputs were actually exercised, the scope of independent reproduction, remaining manual work and limitations.
 
 ## Additions to the documentation check specification
 
@@ -167,4 +171,4 @@ For explicitly requested propagation only, assess applicability per project. Ins
 1. The source of this skill is `skills/repo-way-of-working/` in the repository `angloc/repo-ways-of-working`. In a clone of that repository, edit the source files: `SKILL.md`, `references/policy.md`, the files under `references/addons/` and `references/profiles/`, `references/docs-check-spec.md`, or the files under `assets/templates/`. Never edit an installed copy, either of this skill or in a repository. Raise the edition on the first line of `references/policy.md`, which is the version of this skill. While the major number is 0, raise the minor number for a change that can make a compliant repository fail `make verify` or review, and raise the patch number for any other change.
 2. Open a pull request in `angloc/repo-ways-of-working`, following the `AGENTS.md` of that repository. Do step 3 only after the pull request is merged.
 3. For each repository that the user names (never propagate unasked): on a new branch, copy changed files of `references/` in the merged source verbatim to `POLICY.md`, `policy/<name>.md` and `policy/<language>.md`, apply changed files of `assets/templates/` to the template files of the repository while keeping the substitutions of the repository, bring the documentation check in line with the specification, update recorded SHA-256 values, run `make verify`, open ordinary pull request. A repository that the change makes non-compliant gets the fixes in the same pull request, or an approved exception under `policy/pull-request.md`. A repository whose `POLICY.md` has no edition line predates editions: compare each installed file with the file of this skill, and bring each file in line.
-4. Retrofit. Where the change adds documents or concepts that an existing repository lacks (for example `use-cases` or the developer documents), treat the existing documents, code, tests and help output as the sources, and run Step 1b of Procedure A on the sources before changing any file. Show the user the gaps and the proposed use cases. The pull request adds only what the user confirmed.
+4. Retrofit. A repository without a `Content:` line first gets one: propose the content types and ask user to confirm. Where the change adds documents or concepts that an existing repository lacks, treat the existing documents, code, tests and help output as the sources, and run Step 1b of Procedure A on the sources before changing any file. Show the user the gaps and the proposed use cases. The pull request adds only what the user confirmed.

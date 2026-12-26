@@ -1,4 +1,4 @@
-"""Rules 1, 2, 4, 6 and 8: the structure of the knowledge base."""
+"""Rules 1, 2, 4 and 6: the structure of the knowledge base."""
 
 import re
 from pathlib import Path
@@ -13,7 +13,6 @@ KNOWLEDGE_CAP = 20_480
 AGENTS_CAP = 12_288
 YEAR = re.compile(r"\b(19|20)\d{2}\b")
 ENTRY = re.compile(r"^\* \[[^\]]+\]\(([^)\s]+)\) - \S")
-REQUIRED = ("architecture", "tech-stack", "open-questions", "use-cases")
 
 
 def parse_frontmatter(text: str) -> tuple[bool, Any, str | None]:
@@ -130,23 +129,6 @@ def _year_rule(ctx: Context) -> list[str]:
     ]
 
 
-def _required_rule(ctx: Context) -> list[str]:
-    names = list(REQUIRED)
-    if ctx.dist_files():
-        names.append("platforms")
-    return [
-        ctx.fail(8, ctx.knowledge / name, "the required concept does not exist")
-        for name in names
-        if not ((ctx.knowledge / f"{name}.md").is_file() or (ctx.knowledge / name).is_dir())
-    ]
-
-
 def check(ctx: Context) -> list[str]:
-    """Return the failures of rules 1, 2, 4, 6 and 8."""
-    return (
-        _frontmatter_rule(ctx)
-        + _index_rule(ctx)
-        + _size_rule(ctx)
-        + _year_rule(ctx)
-        + _required_rule(ctx)
-    )
+    """Return the failures of rules 1, 2, 4 and 6."""
+    return _frontmatter_rule(ctx) + _index_rule(ctx) + _size_rule(ctx) + _year_rule(ctx)

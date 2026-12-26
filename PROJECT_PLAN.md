@@ -4,7 +4,7 @@
 
 Benefit: A user can install the skill from one zip file and follow its procedures.
 Deliver:
-* Tag `v0.3.0-rc.1`, then `v0.3.0`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
+* Tag `v0.4.0-rc.1`, then `v0.4.0`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
 * User documents for each use case that the skill covers.
 * A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
 Docs: add docs/user/README.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
@@ -21,7 +21,7 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/kno
 
 Benefit: A developer in any repository starts from a prebuilt image, so set-up takes minutes less.
 Deliver:
-* An image for amd64 as a manifest list, tagged with the edition (0.4.0), pinned by digest in the devcontainers, with `install` already run.
+* An image for amd64 as a manifest list, tagged with the edition (0.5.0), pinned by digest in the devcontainers, with `install` already run.
 * Devcontainers that build from the image.
 Docs: change docs/developer/how-to/set-up-environment.md
 Use cases: none

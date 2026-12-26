@@ -16,8 +16,11 @@ CONCEPT = (
 
 FILES = {
     "POLICY.md": "Way-of-working edition: 0.2.0\n\n# Development policy\n",
-    "policy/python.md": "# Python profile\n",
-    "AGENTS.md": "# Agent rules\n\nRead POLICY.md.\n",
+    **{
+        f"policy/{name}.md": f"# {name}\n"
+        for name in ("bash", "ci", "content", "docs", "knowledge", "pull-request", "python")
+    },
+    "AGENTS.md": "# Agent rules\n\nRead POLICY.md.\n\nContent: code:python, product\n",
     "README.md": "# Demo\n",
     ".github/CODEOWNERS": (
         "/POLICY.md @owner\n/policy/ @owner\n/AGENTS.md @owner\n/Makefile @owner\n"
@@ -68,7 +71,8 @@ def template(tmp_path_factory):
         path.write_text(text, encoding="utf-8")
     hashes = {
         rel: hashlib.sha256((root / rel).read_bytes()).hexdigest()
-        for rel in ("POLICY.md", "policy/python.md")
+        for rel in FILES
+        if rel == "POLICY.md" or rel.startswith("policy/")
     }
     (root / "docs" / "doccheck.yaml").write_text(
         yaml.safe_dump({"policy_hashes": hashes}), encoding="utf-8"
@@ -104,6 +108,31 @@ def edit(repo):
 
 
 @pytest.fixture
+def declare(edit):
+    """Replace the content types that the repository declares."""
+
+    def _declare(types):
+        edit("AGENTS.md", "Content: code:python, product", f"Content: {types}")
+
+    return _declare
+
+
+@pytest.fixture
+def add_policy(repo, put):
+    """Install a policy file and record its hash."""
+
+    def _add(name):
+        put(f"policy/{name}.md", f"# {name}\n")
+        config = repo / "docs" / "doccheck.yaml"
+        data = yaml.safe_load(config.read_text(encoding="utf-8"))
+        digest = hashlib.sha256((repo / f"policy/{name}.md").read_bytes()).hexdigest()
+        data["policy_hashes"][f"policy/{name}.md"] = digest
+        config.write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    return _add
+
+
+@pytest.fixture
 def errors(repo):
     def _errors(version="1.0.0"):
         return check(repo, repo / "dist", version)
@@ -122,10 +151,13 @@ def rules(errors):
 
 
 @pytest.fixture
-def add_platforms(put, edit):
-    """Add a `platforms` concept and a matching `dist/`."""
+def add_platforms(put, edit, declare, add_policy):
+    """Declare `release`, with a `platforms` concept and a matching `dist/`."""
 
     def _add():
+        declare("code:python, product, release")
+        add_policy("release")
+        put(".github/workflows/release.yml", "name: release\n")
         put(
             "docs/knowledge/platforms.md",
             CONCEPT.format(type="reference", title="Platforms").replace(

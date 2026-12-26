@@ -58,9 +58,9 @@ Caption: The tooling reads the skill; `packaging` and `doccheck` share the Markd
 ## doccheck
 
 * **Hides:** the rules of the documentation check and the way that each rule reads the repository.
-* **Role:** `make docs-check`. One module for each area of rules: knowledge base, links, plan, decisions, `dist/`, policy, audience documents and use cases.
+* **Role:** `make docs-check`. One module for each area of rules: content types, knowledge base, links, plan, decisions, `dist/`, policy, audience documents and use cases. The module `content` holds the table of `policy/content.md` as data.
 * **Interface:** `check(root, dist, version)` returns failures that start with `rule N:`; `python -m repoways.doccheck <root> <dist> <version>`. The configuration `docs/doccheck.yaml` records the policy hashes and the source of each installed file.
-* **Decisions:** [0007](../decisions/0007-verified-examples.md), [0012](../decisions/0012-references-are-the-policy-source.md).
+* **Decisions:** [0007](../decisions/0007-verified-examples.md), [0012](../decisions/0012-references-are-the-policy-source.md), [0021](../decisions/0021-content-types-decide-the-elements.md).
 * **Code:** [src/repoways/doccheck/](../../src/repoways/doccheck/)
 
 ## markdown

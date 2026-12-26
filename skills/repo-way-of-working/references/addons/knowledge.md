@@ -14,7 +14,7 @@ Keep every file at most 20,480 bytes. Split a larger concept into concepts. Add 
 
 ## Required concepts
 
-Each concept below exists, as a concept file or as a topic directory of the same name. Update the concept in the same change that makes the concept untrue.
+`policy/content.md` says which of the concepts below the repository has. Each concept is a concept file or a topic directory of the same name. Update the concept in the same change that makes the concept untrue.
 
 | Topic | Concept | Update when |
 | --- | --- | --- |
