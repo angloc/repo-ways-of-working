@@ -5,6 +5,9 @@ GOSEC       := github.com/securego/gosec/v2/cmd/gosec@<version>
 # The checksum is of zizmor-x86_64-unknown-linux-gnu.tar.gz.
 ZIZMOR_VERSION := <version>
 ZIZMOR_SHA256  := <sha256>
+# doccheck has the version of the edition. The checksum is in SHA256SUMS of the release.
+DOCCHECK_VERSION := $(shell sed -n '1s/^Way-of-working edition: //p' POLICY.md)
+DOCCHECK_SHA256  := <sha256>
 
 COVERAGE_FLOOR := 95
 VERSION_TAG    ?= v0.0.0
@@ -35,6 +38,9 @@ install:
 	curl -fsSL -o $(BUILD)/zizmor.tar.gz https://github.com/zizmorcore/zizmor/releases/download/v$(ZIZMOR_VERSION)/zizmor-x86_64-unknown-linux-gnu.tar.gz
 	echo "$(ZIZMOR_SHA256)  $(BUILD)/zizmor.tar.gz" | sha256sum --check --quiet
 	tar -xzf $(BUILD)/zizmor.tar.gz -C $(HOME)/.local/bin zizmor
+	curl -fsSL -o $(BUILD)/doccheck https://github.com/angloc/repo-ways-of-working/releases/download/v$(DOCCHECK_VERSION)/doccheck_$(DOCCHECK_VERSION)_linux_amd64
+	echo "$(DOCCHECK_SHA256)  $(BUILD)/doccheck" | sha256sum --check --quiet
+	install -m 0755 $(BUILD)/doccheck $(HOME)/.local/bin/doccheck
 	go mod download
 
 verify: check-format lint vulnerability-check test docs-check
@@ -75,4 +81,4 @@ fmt:
 	gofmt -w .
 
 docs-check: package
-	go run ./cmd/doccheck . $(DIST)
+	doccheck . $(DIST) $(VERSION)

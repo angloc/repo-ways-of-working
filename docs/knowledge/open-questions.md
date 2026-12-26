@@ -50,6 +50,6 @@ The controls in the JavaScript profile (`.npmrc` settings) name settings and ver
 
 CI does not build the devcontainer image, and no build of the image is confirmed. The `github-cli` feature that adds `gh` has not been tried. A broken `Dockerfile` or feature shows only when a developer opens the container.
 
-## Other languages have no documentation check
+## No repository runs the released doccheck yet
 
-This repository implements the documentation check in Python. A repository in another language builds its own check from the specification in the skill. A shared implementation is deferred.
+The template Makefile downloads `doccheck` from a release, and no release holds `doccheck` yet. The download was tried only with a local copy of the program. The devcontainer of this repository takes Go from Debian and relies on `GOTOOLCHAIN=auto` to fetch the toolchain of `go.mod`; no build of the image confirms this.

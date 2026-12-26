@@ -1,6 +1,6 @@
 # Set up the environment
 
-Prerequisite: Docker with a devcontainer client, or a dedicated Debian-based virtual machine with `python3`, `pip`, `git` and `make`. `make install` installs `jq` and `shellcheck` with `apt-get`.
+Prerequisite: Docker with a devcontainer client, or a dedicated Debian-based virtual machine with `python3`, `pip`, `git` and `make`. `make install` installs `jq`, `shellcheck` and Go with `apt-get`.
 
 1. Clone `angloc/repo-ways-of-working`.
 2. In the devcontainer: open the folder in the devcontainer client and wait for the image to build. The build runs `make install`, and the devcontainer adds the GitHub CLI (`gh`).
