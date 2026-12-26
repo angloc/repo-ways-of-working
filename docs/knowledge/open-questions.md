@@ -20,7 +20,11 @@ The `release` environment exists with no required reviewer, so the publish job o
 
 ## No approval gate on protected files
 
-The default-branch ruleset of this repository requires no approval, so a pull request that changes a protected file merges without human review, and agents push as the owner. [Decision 0015](../decisions/0015-no-approval-gate-until-policy-bot.md) records the exception. Open: policy-bot, a GitHub App that posts a required check from a policy kept outside the repository, would restore approval for the protected paths. The design, the hosting and the pinning of the check to the app are not yet built or tested. The design must also separate the owner from an agent that acts as the owner: by default policy-bot refuses the approval of the author, which would refuse the owner as well, and with `allow_author` the agent could approve its own pull request.
+The default-branch ruleset of this repository requires no approval, so a pull request that changes a protected file merges without human review, and agents push as the owner. [Decision 0015](../decisions/0015-no-approval-gate-until-policy-bot.md) records the exception. An external GitHub App that posts a required check would restore approval for the protected paths ([decision 0020](../decisions/0020-settle-expectations-before-protecting-the-gate.md)). Open:
+
+* Which app: policy-bot, or a small custom app. Policy-bot needs a public webhook address, and its README does not say that it supports personal accounts. A custom app could poll GitHub instead, and could run the checks with the Makefile and the lint configuration of the default branch, so that a pull request cannot weaken its own checks.
+* Which identity agents use. By default policy-bot refuses the approval of the author, which refuses the owner while agents push as the owner. With `allow_author`, an agent could approve its own pull request.
+* Where the app runs, and how the required check is tied to the app.
 
 ## No platform has loaded the package yet
 

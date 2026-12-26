@@ -13,7 +13,7 @@ This repository builds and releases the agent skill `repo-way-of-working`. The s
 - **Keep the skill within the size caps.** `make lint` enforces the caps of `policy/skills.md`. Rationale: [decision 0001](docs/decisions/0001-split-skill-into-references.md).
 
 ## Exceptions
-- No approval gate until policy-bot, and agents push as the owner: [decision 0015](docs/decisions/0015-no-approval-gate-until-policy-bot.md).
+- No approval gate until an external app enforces approval, and agents push as the owner: [decision 0015](docs/decisions/0015-no-approval-gate-until-policy-bot.md), [decision 0020](docs/decisions/0020-settle-expectations-before-protecting-the-gate.md).
 - One user how-to covers installation, with no installer documents or installer skill: [decision 0017](docs/decisions/0017-one-user-how-to-covers-installation.md).
 - No separate agent skill for users: [decision 0018](docs/decisions/0018-no-separate-agent-skill-for-users.md).
 

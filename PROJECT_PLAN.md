@@ -47,7 +47,8 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Open questions](doc
 ## Deferred
 
 * The protection of the gate, once the expectations of the policy are settled ([decision 0020](docs/decisions/0020-settle-expectations-before-protecting-the-gate.md)):
-  * policy-bot approval for the protected files, with `scripts/protect-repository.sh`, `skills/` and the lint and coverage configuration added to those files;
+  * an identity for agents that is not the owner, for example a second account;
+  * an external GitHub App, policy-bot or a small custom app, that requires approval of the owner for the protected files, with `scripts/protect-repository.sh`, `skills/` and the lint and coverage configuration added to those files;
   * the coverage floor in the Makefile, and coverage that ignores inline exclusion comments;
   * a test run that fails on a test marked as an expected failure;
   * a settings script that compares every parameter of each ruleset with the ruleset file.
