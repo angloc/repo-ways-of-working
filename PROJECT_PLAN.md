@@ -4,7 +4,7 @@
 
 Benefit: A user can install the skill from one zip file and follow its procedures.
 Deliver:
-* Tag `v0.2.1-rc.1`, then `v0.2.1`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
+* Tag `v0.3.0-rc.1`, then `v0.3.0`, with `repo-way-of-working_<version>.zip` and `SHA256SUMS` on the release.
 * User documents for each use case that the skill covers.
 * A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
 Docs: add docs/user/README.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
@@ -21,7 +21,7 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/kno
 
 Benefit: A developer in any repository starts from a prebuilt image, so set-up takes minutes less.
 Deliver:
-* An image for amd64 as a manifest list, tagged with the edition (0.3.0), pinned by digest in the devcontainers, with `install` already run.
+* An image for amd64 as a manifest list, tagged with the edition (0.4.0), pinned by digest in the devcontainers, with `install` already run.
 * Devcontainers that build from the image.
 Docs: change docs/developer/how-to/set-up-environment.md
 Use cases: none
@@ -36,7 +36,6 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/kno
 Benefit: Every pull request gets a review that names the policy rules that the pull request breaks.
 Deliver:
 * An agentic review workflow with its own identity, which cannot approve or merge a protected file.
-* An end to the exception that agents push as the owner.
 Docs: change docs/developer/how-to/protect-the-repository.md
 Use cases: none
 Publishes: none
@@ -47,6 +46,11 @@ Read first: [Architecture](docs/knowledge/architecture.md), [Open questions](doc
 
 ## Deferred
 
+* The protection of the gate, once the expectations of the policy are settled ([decision 0020](docs/decisions/0020-settle-expectations-before-protecting-the-gate.md)):
+  * policy-bot approval for the protected files, with `scripts/protect-repository.sh`, `skills/` and the lint and coverage configuration added to those files;
+  * the coverage floor in the Makefile, and coverage that ignores inline exclusion comments;
+  * a test run that fails on a test marked as an expected failure;
+  * a settings script that compares every parameter of each ruleset with the ruleset file.
 * Support for arm64.
 * Switch the vulnerability check to `uv audit` when uv no longer marks the command as a preview.
 * A script that shares build results between CI jobs, once the cumulative CI time exceeds about ten minutes.

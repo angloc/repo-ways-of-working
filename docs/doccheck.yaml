@@ -1,13 +1,13 @@
 # Hashes detect local edits. Sources are compared byte for byte, for policy files and scripts.
 policy_hashes:
-  POLICY.md: 0144467cf2265484efbfd3137132493b627a4feea1390a94afef656b1c6400b1
-  policy/bash.md: 20c995fcd97c9962184d762b8af6dafaeb1a3e89196a76e7e3c7de7e5c5389f4
+  POLICY.md: 8290f77991d122e4deb976dfe512815be173e63a7d67e6f3ec152e137b8e1132
+  policy/bash.md: fd4c162f661cdf9878d948dbb36f5d749627362560f06e13df7b8e4fbd6eb23f
   policy/docs.md: 8a9adfd6b08d6596217b3a9255bb85657d5a662f3d373b4c00640bb9799c40a5
-  policy/knowledge.md: a237c6f7df478ac58a349c7eaef5d87e0bb55199d4a86250c1bce6057a2a8659
+  policy/knowledge.md: f0d969c2fe8eba62ccd3421dfcdbf741721b2d7e832c05678221c6d97b129a43
   policy/pull-request.md: 5069dd4030cdc4980f045854cf803a4f447d5937919fc4dd1f9f69e672654e10
-  policy/python.md: b260d44dfc0e667d13afd6e5f940227a4edd1c07f8c8ad8f9d2c06726f2e6f57
-  policy/release.md: cf1f26a049b01372fcf640161c28b7f9765a50edf4e1e1c442fb47b27f702435
-  policy/skills.md: 74a448a4122580deeaedf2ab0a2d83655039daf7fe8e127a37a4549e9934b62a
+  policy/python.md: b8ed439aa4b9b0ad5ba519f5a1e7a7b07083e511a652e2a24289ec992b618177
+  policy/release.md: 8d554d2916d4964a1675c18b91b5b39b792cd4fd8c0a17d9dbb7627e8df23e88
+  policy/skills.md: f11f116856a823b63c339243f034ebdef419807f95039e8011f38fb7392b39c3
 policy_sources:
   POLICY.md: skills/repo-way-of-working/references/policy.md
   policy/bash.md: skills/repo-way-of-working/references/profiles/bash.md

@@ -30,6 +30,8 @@ Each concept below exists, as a concept file or as a topic directory of the same
 
 Static diagrams show structure: the modules and the dependencies between the modules (a Mermaid flowchart or class diagram). Dynamic diagrams show behaviour: the main interactions (a sequence diagram) and the life cycle of each stateful component (a state diagram). The text states the meaning, and the diagrams show the relationships. Each diagram has a one-sentence caption. Draw a diagram where structure or behaviour exists and the diagram explains more than the text does; a small system needs few diagrams. Keep a diagram to about a dozen nodes, and split a larger diagram. Write each diagram as a Mermaid code block in the concept file.
 
+A section `## Trust boundaries` lists each place in the system where data, code or control passes between parties with different authority. For each boundary, state what crosses the boundary, what could go wrong, the control, and the test that proves the control. Where no test proves the control, state how the control is checked, or state the gap and link to `open-questions`. Where the system has no trust boundary, write `None` and the reason. This policy controls dependencies, CI and releases, so list one of those only where the repository departs from the policy. Keep no separate threat model.
+
 Describe the current state and the approved design, and mark each capability that is designed but not built as "not yet built". Do not narrate changes. Headings hold no dates, versions or years, so that anchors stay stable.
 
 ## Use cases

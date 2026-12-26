@@ -16,7 +16,7 @@ Runs `ruff format --check` over `src` and `tests`.
 
 ## lint
 
-Runs `ruff check`, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action pins in the templates, and runs `shellcheck` over `scripts/`.
+Runs `ruff check` with the static security rules, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action pins in the templates, runs `shellcheck` over `scripts/`, and runs `zizmor` over `.github/` and the templates of workflows and Dependabot.
 
 ## vulnerability-check
 
