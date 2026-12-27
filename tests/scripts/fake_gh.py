@@ -51,7 +51,9 @@ def _repository(state, tail, method, body, fields, ignore):
         if method == "PATCH" and "scan" not in ignore:
             for key, value in body["security_and_analysis"].items():
                 state["security"][key] = value["status"]
-        security = {key: {"status": value} for key, value in state["security"].items()}
+        updates = "enabled" if state["security_updates"] else "disabled"
+        settings = {**state["security"], "dependabot_security_updates": updates}
+        security = {key: {"status": value} for key, value in settings.items()}
         return {"permissions": {"admin": state["admin"]}, "security_and_analysis": security}
     if tail == "/rulesets":
         if method == "POST":
@@ -85,6 +87,13 @@ def _repository(state, tail, method, body, fields, ignore):
         if method == "PUT" and "pvr" not in ignore:
             state["pvr"] = True
         return {"enabled": state["pvr"]}
+    if tail == "/vulnerability-alerts" and method == "PUT":
+        state["alerts"] = True
+        return {}
+    if tail == "/automated-security-fixes" and method == "PUT":
+        if "updates" not in ignore:
+            state["security_updates"] = state["alerts"]
+        return {}
     raise NotFound
 
 

@@ -15,7 +15,8 @@ The script is safe to run again. It sets:
 - the `release` environment, with the person who runs the script as the required reviewer;
 - a read-only default token for workflows;
 - secret scanning with push protection;
-- private vulnerability reporting.
+- private vulnerability reporting;
+- Dependabot alerts and security updates.
 
 It then reads every setting back and compares the setting with the repository files. A line that starts `FAIL` shows what GitHub holds and what the files expect, and the script exits with status 1.
 

@@ -16,7 +16,7 @@ Runs `ruff format --check` over `src` and `tests`, and `gofmt` over the Go code.
 
 ## lint
 
-Runs `ruff check` with the static security rules, `go vet`, `staticcheck` and `gosec`, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action pins in the templates, runs `shellcheck` over `scripts/`, and runs `zizmor` over `.github/` and the templates of workflows and Dependabot.
+Runs `ruff check` with the static security rules, `go vet`, `staticcheck` and `gosec`, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action placeholders in the templates, runs `shellcheck` over `scripts/`, and runs `zizmor` over `.github/` and the workflow templates.
 
 ## vulnerability-check
 

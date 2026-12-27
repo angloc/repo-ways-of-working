@@ -4,7 +4,7 @@ import pytest
 
 from repoways.skilllint import check
 
-PIN = "- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n"
+USE = "- uses: actions/checkout@<sha> # <tag>\n"
 
 
 @pytest.fixture
@@ -16,7 +16,7 @@ def skills(tmp_path):
         "---\nname: demo\ndescription: x\n---\n\nRead `references/a.md`.\n", encoding="utf-8"
     )
     (skill / "references" / "a.md").write_text("a\n", encoding="utf-8")
-    (skill / "assets" / "ci.yml").write_text("steps:\n  " + PIN, encoding="utf-8")
+    (skill / "assets" / "ci.yml").write_text("steps:\n  " + USE, encoding="utf-8")
     return tmp_path / "skills"
 
 
@@ -60,12 +60,13 @@ def test_placeholder_paths_are_not_checked(skills):
     "line",
     [
         "- uses: actions/checkout@v4\n",
-        "- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\n",
+        "- uses: actions/checkout@<sha>\n",
+        "- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n",
     ],
 )
-def test_unpinned_action_is_rejected(skills, line):
+def test_action_without_the_placeholders_is_rejected(skills, line):
     (skills / "demo" / "assets" / "ci.yml").write_text("steps:\n  " + line, encoding="utf-8")
-    assert any("ci.yml" in e and "pin" in e for e in check(skills))
+    assert any("ci.yml" in e and "@<sha> # <tag>" in e for e in check(skills))
 
 
 def test_command_line_reports_problems(skills, module_runner, tmp_path):

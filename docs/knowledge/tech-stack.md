@@ -24,7 +24,7 @@ The manifests (`pyproject.toml`, `uv.lock`) and the Makefile hold versions and d
 * **skills-ref.** The reference validator of the Agent Skills specification, taken from a pinned commit because PyPI does not carry the validator. Its README calls the validator a demonstration ([open question](open-questions.md#skills-ref-is-a-demonstration)).
 * **Bash and shellcheck.** One supporting script applies the repository settings ([decision 0014](../decisions/0014-bash-script-applies-repository-settings.md)). The script needs only `gh`, and `shellcheck` lints the script.
 * **ruff.** Formats, lints and applies the static security rules.
-* **zizmor.** Checks the workflows, the Dependabot configuration and the templates for security faults ([decision 0019](../decisions/0019-security-rules-extend-the-existing-policy.md)).
+* **zizmor.** Checks the workflows and the workflow templates for security faults ([decision 0019](../decisions/0019-security-rules-extend-the-existing-policy.md)).
 * **pytest, pytest-timeout and coverage.py.** Run the tests with a timeout, and measure statement coverage.
 * **pip-audit and govulncheck.** Check the locked dependencies for known vulnerabilities.
 * **staticcheck and gosec.** Lint the Go code and apply the static security rules.
@@ -35,6 +35,6 @@ The manifests (`pyproject.toml`, `uv.lock`) and the Makefile hold versions and d
 * **GNU Make.** The one interface for developers, agents and CI.
 * **GitHub Actions.** CI and the release workflow, with every action pinned to a commit SHA.
 * **GitHub artifact attestations.** Provenance for released files.
-* **Dependabot.** Weekly grouped update pull requests for the actions, the base image, and the Go and Python dependencies.
+* **Dependabot security updates.** Propose a fix for a dependency with a known vulnerability. No tool proposes other updates ([decision 0023](../decisions/0023-no-routine-updates-and-no-required-releases.md)).
 * **Devcontainer on the official `python` image, with the GitHub CLI.** The place where developers run `make install`. The `github-cli` devcontainer feature adds `gh`.
 * **GitHub CLI (`gh`).** Calls the GitHub API from the settings script and from the developer documents.

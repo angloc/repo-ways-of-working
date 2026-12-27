@@ -36,6 +36,8 @@ INITIAL_STATE = {
     "environment": None,
     "workflow": "write",
     "pvr": False,
+    "alerts": False,
+    "security_updates": False,
 }
 
 

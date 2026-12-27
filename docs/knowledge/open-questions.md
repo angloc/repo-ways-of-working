@@ -30,13 +30,9 @@ The default-branch ruleset of this repository requires no approval, so a pull re
 
 No test uploads the zip to a chat platform or an agent tool, and the manual evaluation before a release is not defined. Until then, the claim that the zip installs rests on the layout that the platforms document.
 
-## Action pins in templates may go stale
+## Dependabot security updates are untried
 
-The templates under `skills/repo-way-of-working/assets/templates/` pin actions to commit SHAs. `skilllint` checks the format of each pin and cannot tell whether the pin is current. Open: whether Dependabot proposes updates for files outside `.github/workflows/`. If not, a pin goes stale until someone updates the pin by hand.
-
-## Dependabot configuration is unrun
-
-Dependabot has run for the actions and for `uv`, and has not yet opened a pull request. The entry for the base image has not run. Open: whether Dependabot can propose an update, and a security fix in particular, while `exclude-newer` delays new versions in `uv`.
+The settings script turns on Dependabot security updates, and the script has not run against GitHub. Open: whether Dependabot can propose a security fix while `exclude-newer` delays new versions in `uv`.
 
 ## Security settings of other languages are tried only on fixtures
 

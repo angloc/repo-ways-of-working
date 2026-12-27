@@ -49,7 +49,7 @@ Caption: The Python tooling reads the skill; `doccheck` carries the text of the 
 
 ## skilllint
 
-* **Hides:** the mechanical checks that the Agent Skills validator does not make: size caps, paths that `SKILL.md` names, and the pin format of actions in templates.
+* **Hides:** the mechanical checks that the Agent Skills validator does not make: size caps, paths that `SKILL.md` names, and the placeholders of actions in templates.
 * **Role:** part of `make lint`.
 * **Interface:** `check(skills_dir)` returns the errors; `python -m repoways.skilllint <skills directory>`.
 * **Decision:** [0001](../decisions/0001-split-skill-into-references.md).
@@ -81,7 +81,7 @@ Caption: The Python tooling reads the skill; `doccheck` carries the text of the 
 
 ## protect-repository
 
-* **Hides:** the GitHub API calls, and the order and checks, that apply and confirm the repository settings of `policy/pull-request.md`: rulesets, the `release` environment, the workflow token, secret scanning and private vulnerability reporting.
+* **Hides:** the GitHub API calls, and the order and checks, that apply and confirm the repository settings of `policy/pull-request.md`: rulesets, the `release` environment, the workflow token, secret scanning, private vulnerability reporting and Dependabot security updates.
 * **Role:** the one way to protect a repository. An administrator runs the script once in a Codespace, and again after a change to the ruleset files.
 * **Interface:** `scripts/protect-repository.sh [OWNER/NAME]`; exit status 0 when every setting matches the repository files, 1 otherwise. The file is an installed copy of `assets/templates/protect-repository.sh`.
 * **Decision:** [0014](../decisions/0014-bash-script-applies-repository-settings.md).
