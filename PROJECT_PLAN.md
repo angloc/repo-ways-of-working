@@ -4,7 +4,7 @@
 
 Benefit: A user can install the skill from one zip file and follow its procedures.
 Deliver:
-* Tag `v0.5.0-rc.1`, then `v0.5.0`, with `repo-way-of-working_<version>.zip`, `doccheck_<version>_linux_amd64` and `SHA256SUMS` on the release.
+* Tag `v0.5.1-rc.1`, then `v0.5.1`, with `repo-way-of-working_<version>.zip`, `doccheck_<version>_linux_amd64` and `SHA256SUMS` on the release.
 * User documents for each use case that the skill covers.
 * A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
 Docs: add docs/user/README.md, add docs/user/reference.md, add docs/user/how-to/check-repo.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md

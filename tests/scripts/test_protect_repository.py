@@ -38,6 +38,7 @@ def test_applies_every_setting_and_reads_each_back(world):
         "secret_scanning_push_protection": "enabled",
     }
     assert state["pvr"] is True
+    assert state["security_updates"] is True
 
 
 def test_a_second_run_updates_in_place(world):
@@ -116,6 +117,7 @@ def test_fails_closed_without_administration_rights(world):
         ("workflow", "workflow token"),
         ("scan", "secret scanning"),
         ("pvr", "private vulnerability reporting"),
+        ("updates", "Dependabot security updates"),
     ],
 )
 def test_reports_a_setting_that_did_not_stick(world, ignored, label):

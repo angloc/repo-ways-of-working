@@ -54,7 +54,9 @@ lint:
 	@for skill in skills/*/; do uv run skills-ref validate "$$skill"; done
 	uv run python -m repoways.skilllint skills
 	shellcheck scripts/*.sh
-	uv run zizmor --offline --no-progress --config .github/zizmor.yml .github skills/*/assets/templates/{ci,release,dependabot}.yml
+	@mkdir -p $(BUILD)/templates
+	@for file in ci release; do sed 's/<sha>/0000000000000000000000000000000000000000/' skills/repo-way-of-working/assets/templates/$$file.yml > $(BUILD)/templates/$$file.yml; done
+	uv run zizmor --offline --no-progress .github $(BUILD)/templates/{ci,release}.yml
 
 # The audit leaves out skills-ref: it comes from a pinned commit, not from PyPI.
 vulnerability-check:

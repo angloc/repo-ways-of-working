@@ -66,6 +66,9 @@ apply_settings() {
   printf '%s' '{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}' \
     | ghx api "repos/$repo" --method PATCH --input - > /dev/null
   ghx api "repos/$repo/private-vulnerability-reporting" --method PUT > /dev/null
+  # Security updates need the alerts.
+  ghx api "repos/$repo/vulnerability-alerts" --method PUT > /dev/null
+  ghx api "repos/$repo/automated-security-fixes" --method PUT > /dev/null
 }
 
 failed=0
@@ -119,6 +122,8 @@ check_settings() {
     "$(read_setting "repos/$repo" .security_and_analysis.secret_scanning_push_protection.status)" enabled
   check "private vulnerability reporting" \
     "$(read_setting "repos/$repo/private-vulnerability-reporting" .enabled)" true
+  check "Dependabot security updates" \
+    "$(read_setting "repos/$repo" .security_and_analysis.dependabot_security_updates.status)" enabled
 }
 
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"

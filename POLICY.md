@@ -1,4 +1,4 @@
-Way-of-working edition: 0.5.0
+Way-of-working edition: 0.5.1
 
 # Development policy
 
@@ -110,7 +110,7 @@ Every test is self-contained. A test that touches the file system or the environ
 
 Developers, agents and CI call Make targets instead of repeating the commands behind the targets. The standard targets are `install`, `verify` (the canonical pre-completion check), `package`, `test`, `fmt`, `check-format`, `lint`, `vulnerability-check` and `docs-check`. A repository may add further targets, including application-specific targets. An added target never changes the meaning of a standard target.
 
-Pin each tool version once. Where the ecosystem keeps an authoritative pin (the `toolchain` line of `go.mod`, a `uv` lock file), Make reads that pin. Pin every other tool in one block at the top of the Makefile. Pin each base image by digest, with the tag before the digest.
+Pin each tool version once. Where the ecosystem keeps an authoritative pin (the `toolchain` line of `go.mod`, a `uv` lock file), Make reads that pin. Pin every other tool in one block at the top of the Makefile. Pin each base image by digest, with the tag before the digest. The project chooses the release of each language, runtime and platform. The policy names tools and settings, and never requires a release.
 
 `install` sets up the programs that every other target calls. `install` changes the machine, so `install` refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`. A developer never runs `install` on a personal host: work in the devcontainer, or in a dedicated virtual machine that provisioning sets up with `DEDICATED_ENVIRONMENT=1`. The base image of the devcontainer must provide `make`, `bash` and the package manager that `install` uses. `install` adds the toolchains of the secondary languages.
 
