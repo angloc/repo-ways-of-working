@@ -12,11 +12,7 @@ The validator `skills-ref` is not on PyPI, and its README says that the validato
 
 ## Ruleset behaviour is partly untested
 
-Both rulesets are active on GitHub. A count of 0 does not enforce `require_code_owner_review`, so the default-branch ruleset of this repository sets no approval (decision 0015). `scripts/protect-repository.sh` has run only against a fake `gh`, not against GitHub. Open: whether the script applies each setting on GitHub as the tests expect, and whether the tag ruleset limits `v*` tags to administrators. The read-back compares only the state, the rule types and the approval count of a ruleset: a live ruleset without code-owner review, with an added bypass or without the `ci` check still passes.
-
-## The release environment has no reviewer yet
-
-The `release` environment exists with no required reviewer, so the publish job of the release workflow runs without a human gate. Running `scripts/protect-repository.sh` sets the reviewer.
+Both rulesets are active on GitHub. A count of 0 does not enforce `require_code_owner_review`, so the default-branch ruleset of this repository sets no approval (decision 0015). `scripts/protect-repository.sh` applies every setting on GitHub and reads each setting back. Open: whether the tag ruleset limits `v*` tags to administrators. The read-back compares only the state, the rule types and the approval count of a ruleset: a live ruleset without code-owner review, with an added bypass or without the `ci` check still passes.
 
 ## No approval gate on protected files
 
@@ -30,9 +26,9 @@ The default-branch ruleset of this repository requires no approval, so a pull re
 
 No test uploads the zip to a chat platform or an agent tool, and the manual evaluation before a release is not defined. Until then, the claim that the zip installs rests on the layout that the platforms document.
 
-## Dependabot security updates are untried
+## No security update has arrived yet
 
-The settings script turns on Dependabot security updates, and the script has not run against GitHub. Open: whether Dependabot can propose a security fix while `exclude-newer` delays new versions in `uv`.
+Dependabot security updates are on, and Dependabot has not yet proposed one. Open: whether Dependabot can propose a security fix while `exclude-newer` delays new versions in `uv`.
 
 ## Security settings of other languages are tried only on fixtures
 
