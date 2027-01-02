@@ -26,6 +26,10 @@ The default-branch ruleset of this repository requires no approval, so a pull re
 
 No test uploads the zip to a chat platform or an agent tool, and the manual evaluation before a release is not defined. Until then, the claim that the zip installs rests on the layout that the platforms document.
 
+## Some procedures are released without a trial
+
+The release waits for a trial of `install-skill` and `set-up-new-repo` from a release candidate, on one platform and one new repository. The owner accepted that `retrofit-existing-repo`, `change-policy` and `propagate-policy` are released before anyone has run their how-tos from a released package. Until a trial, expect gaps in those three how-tos, and report each gap here.
+
 ## No security update has arrived yet
 
 Dependabot security updates are on, and Dependabot has not yet proposed one. Open: whether Dependabot can propose a security fix while `exclude-newer` delays new versions in `uv`.
@@ -44,4 +48,4 @@ CI does not build the devcontainer image, and no build of the image is confirmed
 
 ## No repository runs the released doccheck yet
 
-The template Makefile downloads `doccheck` from a release, and no release holds `doccheck` yet. The download was tried only with a local copy of the program. The devcontainer of this repository takes Go from Debian and relies on `GOTOOLCHAIN=auto` to fetch the toolchain of `go.mod`; no build of the image confirms this.
+The template Makefile downloads `doccheck` from a release. The pre-release holds `doccheck`, and the published program passes on this repository, but no other repository has run the download through `make install` yet. The devcontainer of this repository takes Go from Debian and relies on `GOTOOLCHAIN=auto` to fetch the toolchain of `go.mod`; no build of the image confirms this.

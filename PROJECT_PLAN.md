@@ -6,7 +6,7 @@ Benefit: A user can install the skill from one zip file and follow its procedure
 Deliver:
 * Tag `v0.5.1-rc.1`, then `v0.5.1`, with `repo-way-of-working_<version>.zip`, `doccheck_<version>_linux_amd64` and `SHA256SUMS` on the release.
 * User documents for each use case that the skill covers.
-* A manual evaluation of the package on at least one major MCP client platform, recorded in the pull request.
+* A trial of the release candidate: install the zip on one major MCP client platform, then set up one new repository with the skill. The pull request records the platform and the result.
 Docs: add docs/user/README.md, add docs/user/reference.md, add docs/user/how-to/check-repo.md, add docs/user/how-to/install-skill.md, add docs/user/how-to/set-up-new-repo.md, add docs/user/how-to/retrofit-existing-repo.md, add docs/user/how-to/change-policy.md, add docs/user/how-to/propagate-policy.md
 Use cases: install-skill, set-up-new-repo, retrofit-existing-repo, change-policy, propagate-policy, check-repo
 Publishes: the skill package `repo-way-of-working_<version>.zip` and `doccheck_<version>_linux_amd64`, with `SHA256SUMS`
@@ -14,7 +14,7 @@ Acceptance:
 * The release candidate publishes a pre-release that holds the zip, `doccheck` and `SHA256SUMS`, with a provenance attestation.
 * `make verify` passes, and the first line of the packaged `references/policy.md` equals the tag version.
 * Each of the six use cases has its how-to and the status `delivered`.
-* The evaluation on a platform is recorded.
+* The result of the trial is recorded, and `open-questions` names each procedure that is released without a trial.
 * A repository in another language runs the released `doccheck` through `make docs-check`.
 Read first: [Architecture](docs/knowledge/architecture.md), [Platforms](docs/knowledge/platforms.md), [Use cases](docs/knowledge/use-cases.md)
 
