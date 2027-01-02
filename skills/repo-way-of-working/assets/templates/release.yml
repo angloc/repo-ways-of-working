@@ -18,13 +18,15 @@ jobs:
       TAG: ${{ github.ref_name }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@<sha> # <tag>
         with:
           fetch-depth: 0
+          persist-credentials: false
       # Language setup for the main language. Go shown.
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@<sha> # <tag>
         with:
           go-version-file: go.mod
+          cache: false
       - name: Check the tag
         run: go run ./cmd/tagcheck "$TAG" go.mod
       - name: Check that no release exists for the tag
@@ -62,29 +64,42 @@ jobs:
     env:
       VERSION_TAG: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/checkout@<sha> # <tag>
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@<sha> # <tag>
         with:
           go-version-file: go.mod
+          cache: false
       - run: make install
       - run: make verify
-      # With deliverables, upload dist/ as a workflow artifact here.
+      - uses: actions/upload-artifact@<sha> # <tag>
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
 
-  # The set of deliverables is empty, so a release holds only the generated
-  # notes: no checksums, artifact transfer or attestation. With deliverables,
-  # download the artifact, attest it and pass the files to gh release create.
   publish-github-release:
     needs: [validate, build]
     runs-on: ubuntu-latest
     environment: release
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.ref_name }}
     steps:
+      - uses: actions/download-artifact@<sha> # <tag>
+        with:
+          name: dist
+          path: dist
+      - uses: actions/attest-build-provenance@<sha> # <tag>
+        with:
+          subject-checksums: dist/SHA256SUMS
       - name: Create the release
         run: |
           flags=()
           case "$TAG" in *-rc.*) flags+=(--prerelease) ;; esac
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "${flags[@]}"
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "${flags[@]}"

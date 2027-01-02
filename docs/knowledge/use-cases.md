@@ -56,6 +56,16 @@ Status: delivered
 
 How-to: [Propagate a policy change](../user/how-to/propagate-policy.md)
 
+## check-repo: Check a repository
+
+A user runs `doccheck` on a repository, usually through `make docs-check`, and gets the documentation rules that the repository breaks.
+
+Motivation: Every repository follows the same rules without its own copy of the check, and a local edit of the policy shows.
+
+Status: delivered
+
+How-to: [Check a repository](../user/how-to/check-repo.md)
+
 ## audit-repo: Audit a repository
 
 A user asks the agent to compare a repository with the current edition and to report the differences, without changing any file.

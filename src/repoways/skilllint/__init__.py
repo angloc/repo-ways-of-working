@@ -2,7 +2,7 @@
 
 The checks are mechanical: size caps (SKILL.md at most 500 lines and 20,480 bytes, each
 reference file at most 20,480 bytes), paths in SKILL.md that must exist, and GitHub Actions
-in template files that must be pinned to a full commit SHA with a tag comment.
+in template files, which carry the placeholders `@<sha> # <tag>` and never a release.
 
 Architecture: docs/knowledge/architecture.md#skilllint
 """
@@ -14,7 +14,7 @@ MAX_SKILL_LINES = 500
 MAX_BYTES = 20_480
 PATH_REFERENCE = re.compile(r"`((?:references|assets)/[^`<>*\s]+)`")
 USES_LINE = re.compile(r"^\s*-?\s*uses:\s*(\S+)")
-PINNED_USE = re.compile(r"uses:\s*\S+@[0-9a-f]{40}\s+#\s*\S+")
+PLACEHOLDER_USE = re.compile(r"uses:\s*[^@\s]+@<sha> # <tag>$")
 
 
 def _skill_md(skill: Path) -> list[str]:
@@ -43,8 +43,8 @@ def _action_pins(skill: Path) -> list[str]:
     errors = []
     for path in sorted((skill / "assets").rglob("*.y*ml")):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            if USES_LINE.match(line) and not PINNED_USE.search(line):
-                errors.append(f"{path}:{number}: pin the action to a commit SHA with a tag comment")
+            if USES_LINE.match(line) and not PLACEHOLDER_USE.search(line):
+                errors.append(f"{path}:{number}: write the action as `<action>@<sha> # <tag>`")
     return errors
 
 

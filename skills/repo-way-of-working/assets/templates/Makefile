@@ -1,12 +1,21 @@
 # Tool pins. The ecosystem pin (the toolchain line of go.mod) is not repeated here.
 STATICCHECK := honnef.co/go/tools/cmd/staticcheck@<version>
 GOVULNCHECK := golang.org/x/vuln/cmd/govulncheck@<version>
+GOSEC       := github.com/securego/gosec/v2/cmd/gosec@<version>
+# The checksum is of zizmor-x86_64-unknown-linux-gnu.tar.gz.
+ZIZMOR_VERSION := <version>
+ZIZMOR_SHA256  := <sha256>
+# doccheck has the version of the edition. The checksum is in SHA256SUMS of the release.
+DOCCHECK_VERSION := $(shell sed -n '1s/^Way-of-working edition: //p' POLICY.md)
+DOCCHECK_SHA256  := <sha256>
 
 COVERAGE_FLOOR := 95
 VERSION_TAG    ?= v0.0.0
 VERSION        := $(VERSION_TAG:v%=%)
 DIST           := dist
 BUILD          := build
+
+export PATH := $(HOME)/.local/bin:$(PATH)
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -25,6 +34,13 @@ install:
 		sudo=; if [ "$$(id -u)" != 0 ]; then sudo=sudo; fi; \
 		$$sudo apt-get update && $$sudo apt-get install -y --no-install-recommends jq; \
 	fi
+	@mkdir -p $(BUILD) $(HOME)/.local/bin
+	curl -fsSL -o $(BUILD)/zizmor.tar.gz https://github.com/zizmorcore/zizmor/releases/download/v$(ZIZMOR_VERSION)/zizmor-x86_64-unknown-linux-gnu.tar.gz
+	echo "$(ZIZMOR_SHA256)  $(BUILD)/zizmor.tar.gz" | sha256sum --check --quiet
+	tar -xzf $(BUILD)/zizmor.tar.gz -C $(HOME)/.local/bin zizmor
+	curl -fsSL -o $(BUILD)/doccheck https://github.com/angloc/repo-ways-of-working/releases/download/v$(DOCCHECK_VERSION)/doccheck_$(DOCCHECK_VERSION)_linux_amd64
+	echo "$(DOCCHECK_SHA256)  $(BUILD)/doccheck" | sha256sum --check --quiet
+	install -m 0755 $(BUILD)/doccheck $(HOME)/.local/bin/doccheck
 	go mod download
 
 verify: check-format lint vulnerability-check test docs-check
@@ -35,12 +51,14 @@ check-format:
 lint:
 	go vet ./...
 	go run $(STATICCHECK) ./...
+	go run $(GOSEC) -quiet ./...
+	zizmor --offline --no-progress .github
 
 vulnerability-check:
 	go run $(GOVULNCHECK) ./...
 
-# package builds every deliverable once, into dist/. Add the build commands
-# with the first deliverable.
+# package builds every deliverable once, into dist/. Only a repository with the
+# content type release has the target. Add the build commands of the deliverables.
 package:
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
@@ -63,4 +81,4 @@ fmt:
 	gofmt -w .
 
 docs-check: package
-	go run ./cmd/doccheck . $(DIST)
+	doccheck . $(DIST) $(VERSION)

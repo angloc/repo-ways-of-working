@@ -2,14 +2,14 @@
 
 Read before adding or changing a document under `docs/user/`, `docs/installer/` or `docs/developer/`, or before adding or changing a use case.
 
-Each audience document answers one kind of question from the reader, after Diátaxis (https://diataxis.fr). When a passage answers a different kind of question, move the passage to the document for that kind of question, and link to the passage from the old place.
+Each audience document answers one kind of question from the reader, after Diátaxis (https://diataxis.fr). When a passage answers a different kind of question, move the passage to the document for that kind of question, and link to the passage from the old place. `policy/content.md` says which audiences the repository has. The column Required applies to those audiences.
 
 ## User documents
 
 | Path | Question of the reader | Holds | Does not hold | Required |
 | --- | --- | --- | --- | --- |
-| `docs/user/README.md` | Where do I look? | What the product does, who the product is for, and a link to every other user document with one line that says when to read the document | Procedures | Where the repository has an application |
-| `docs/user/reference.md` | What exactly is this? | Every command, option, setting and error of the delivered interface, in the order of the interface; an error that needs an action of the reader links to the fix how-to | Procedures, advice | Where the repository has an application |
+| `docs/user/README.md` | Where do I look? | What the product does, who the product is for, and a link to every other user document with one line that says when to read the document | Procedures | Yes |
+| `docs/user/reference.md` | What exactly is this? | Every command, option, setting and error of the delivered interface, in the order of the interface; an error that needs an action of the reader links to the fix how-to | Procedures, advice | When the delivered interface has a command, an option, a setting or an error to state |
 | `docs/user/how-to/<use-case-id>.md` | How do I do this? | One goal: prerequisites, numbered steps, how to tell that the steps worked | Teaching, rationale | One for each delivered use case |
 | `docs/user/how-to/fix-<symptom>.md` | Why does this not work? | The symptom as the reader sees the symptom (a message or a behaviour), the cause, the steps that fix the problem, how to tell that the fix worked | Problems that nobody has met | When a problem that the reader can fix has been met |
 | `docs/user/tutorial.md` | Can you show me? | One end-to-end path for a new user, with the expected output of each step | Choices, alternatives, complete option lists | When an increment needs a tutorial |
@@ -19,8 +19,8 @@ Each audience document answers one kind of question from the reader, after Diát
 
 | Path | Question of the reader | Holds | Does not hold | Required |
 | --- | --- | --- | --- | --- |
-| `docs/installer/README.md` | Where do I look? | What an installation consists of, and a link to every other installer document with one line that says when to read the document | Procedures | Where a deliverable needs installing |
-| `docs/installer/reference.md` | What does the product need? | Requirements, installation settings, installed files and their locations | Procedures, advice | Where a deliverable needs installing |
+| `docs/installer/README.md` | Where do I look? | What an installation consists of, and a link to every other installer document with one line that says when to read the document | Procedures | Yes |
+| `docs/installer/reference.md` | What does the product need? | Requirements, installation settings, installed files and their locations | Procedures, advice | Yes |
 | `docs/installer/how-to/install.md`, `upgrade.md` and `uninstall.md` | How do I install, upgrade or remove the product? | One goal in each file: prerequisites, numbered steps, how to tell that the steps worked | Teaching, rationale | Each of the three that applies to the deliverables |
 | `docs/installer/how-to/fix-<symptom>.md` | Why does the installation not work? | The symptom as the reader sees the symptom, the cause, the steps that fix the problem, how to tell that the fix worked | Problems that nobody has met | When a problem that the reader can fix has been met |
 

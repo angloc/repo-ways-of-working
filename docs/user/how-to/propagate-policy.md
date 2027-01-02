@@ -2,7 +2,7 @@
 
 You need:
 
-* [the installed skill](install-skill.md), at the edition that you want to propagate;
+* [the installed skill](install-skill.md), at the edition that you want to propagate, which must be released;
 * push access for the agent to each repository that you want to change.
 
 1. Ask the agent: "Use repo-way-of-working to propagate the current edition to" and name each repository. The agent changes only the repositories that you name.

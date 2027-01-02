@@ -11,6 +11,6 @@ You need:
 3. Tag the merged commit `v<edition>` and push the tag. If GitHub asks, approve the publish job.
 4. [Upgrade your installed skill](install-skill.md#upgrade).
 
-The change worked when the release holds `repo-way-of-working_<edition>.zip` and `SHA256SUMS`.
+The change worked when the release holds `repo-way-of-working_<edition>.zip`, `doccheck_<edition>_linux_amd64` and `SHA256SUMS`.
 
 Not verified: the steps need a remote model and a GitHub account, and the `evaluate` target that would test them is not built.

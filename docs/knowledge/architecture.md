@@ -6,22 +6,22 @@ description: The modules, the design decision that each module hides, and how th
 
 # Architecture
 
-The repository delivers one agent skill, `repo-way-of-working`. The skill holds the canonical policy text and the procedures that install the policy into other repositories. Python tooling checks the skill and the documents, and packages the skill as a zip. The Makefile wires the tooling, CI runs the Makefile, and the release workflow publishes the zip.
+The repository delivers one agent skill, `repo-way-of-working`. The skill holds the canonical policy text and the procedures that install the policy into other repositories. The repository also delivers `doccheck`, a Go program that applies the documentation rules of the policy to any repository. Python tooling checks the skill and packages the skill as a zip. The Makefile wires the tooling, CI runs the Makefile, and the release workflow publishes the zip.
 
 Each module below hides one design decision. The decision records give the reasons.
 
 ```mermaid
 flowchart LR
   skill["repo-way-of-working (skill text)"]
-  packaging --> markdown
   doccheck --> markdown
+  doccheck -->|compares installed copies| canonical
+  canonical -->|embeds| skill
   packaging -->|reads| skill
   skilllint -->|reads| skill
-  doccheck -->|compares installed copies| skill
   tagcheck -->|reads edition line| skill
 ```
 
-Caption: The tooling reads the skill; `packaging` and `doccheck` share the Markdown parser.
+Caption: The Python tooling reads the skill; `doccheck` carries the text of the skill inside the program.
 
 ## repo-way-of-working
 
@@ -45,39 +45,76 @@ Caption: The tooling reads the skill; `packaging` and `doccheck` share the Markd
 * **Role:** `make package` builds each skill into `dist/<name>_<version>.zip`.
 * **Interface:** `build_all(repo_root, version, out_dir)`; `python -m repoways.packaging <root> <version> <out>`.
 * **Decisions:** [0003](../decisions/0003-tag-equals-edition.md), [0010](../decisions/0010-skill-naming-and-document-copies.md), [0011](../decisions/0011-zip-release-format.md).
-* **Code:** [src/repoways/packaging/](../../src/repoways/packaging/)
+* **Code:** [src/repoways/packaging/](../../src/repoways/packaging/), and [src/repoways/markdown/](../../src/repoways/markdown/), which finds the links of a document for `packaging`
 
 ## skilllint
 
-* **Hides:** the mechanical checks that the Agent Skills validator does not make: size caps, paths that `SKILL.md` names, and the pin format of actions in templates.
+* **Hides:** the mechanical checks that the Agent Skills validator does not make: size caps, paths that `SKILL.md` names, and the placeholders of actions in templates.
 * **Role:** part of `make lint`.
 * **Interface:** `check(skills_dir)` returns the errors; `python -m repoways.skilllint <skills directory>`.
 * **Decision:** [0001](../decisions/0001-split-skill-into-references.md).
 * **Code:** [src/repoways/skilllint/](../../src/repoways/skilllint/)
 
+## canonical
+
+* **Hides:** where the skill keeps each file that a repository installs verbatim.
+* **Role:** gives `doccheck` the text of one edition. The text is embedded when the program is built.
+* **Interface:** `Installed(name)` returns the canonical content of an installed file; `Edition()` returns the edition of the text.
+* **Decisions:** [0012](../decisions/0012-references-are-the-policy-source.md), [0022](../decisions/0022-release-one-documentation-check.md).
+* **Code:** [canonical.go](../../canonical.go), at the root of the repository, because Go embeds only files beneath the directory of the source file
+
 ## doccheck
 
 * **Hides:** the rules of the documentation check and the way that each rule reads the repository.
-* **Role:** `make docs-check`. One module for each area of rules: knowledge base, links, plan, decisions, `dist/`, policy, audience documents and use cases.
-* **Interface:** `check(root, dist, version)` returns failures that start with `rule N:`; `python -m repoways.doccheck <root> <dist> <version>`. The configuration `docs/doccheck.yaml` records the policy hashes and the source of each installed file.
-* **Decisions:** [0007](../decisions/0007-verified-examples.md), [0012](../decisions/0012-references-are-the-policy-source.md).
-* **Code:** [src/repoways/doccheck/](../../src/repoways/doccheck/)
+* **Role:** `make docs-check`, here and in every repository that follows the policy. One source file for each area of rules. The file `content.go` holds the table of `policy/content.md` as data.
+* **Interface:** `doccheck <repository> <dist directory> <version>` prints one line for each finding, starting with `rule N:`; exit status 0, 1 for findings and 2 when the check could not run. `Check(repo, dist, version)` is the same for Go code.
+* **Decisions:** [0007](../decisions/0007-verified-examples.md), [0021](../decisions/0021-content-types-decide-the-elements.md), [0022](../decisions/0022-release-one-documentation-check.md).
+* **Code:** [internal/doccheck/](../../internal/doccheck/), with the program in [cmd/doccheck/](../../cmd/doccheck/)
 
 ## markdown
 
 * **Hides:** the Markdown parser and the rule that turns a heading into an anchor.
-* **Role:** gives `doccheck` and `packaging` the links, the headings and the anchors of a document.
-* **Interface:** `links(text)`, `headings(text)`, `anchors(text)`.
-* **Decision:** [0013](../decisions/0013-python-uv-tooling.md).
-* **Code:** [src/repoways/markdown/](../../src/repoways/markdown/)
+* **Role:** gives `doccheck` the links, the headings and the anchors of a document.
+* **Interface:** `Links(document)`, `Headings(document)`, `Anchors(document)`.
+* **Decision:** [0022](../decisions/0022-release-one-documentation-check.md).
+* **Code:** [internal/markdown/](../../internal/markdown/)
 
 ## protect-repository
 
-* **Hides:** the GitHub API calls, and the order and checks, that apply and confirm the repository settings of `policy/pull-request.md`: rulesets, the `release` environment, the workflow token, secret scanning and private vulnerability reporting.
+* **Hides:** the GitHub API calls, and the order and checks, that apply and confirm the repository settings of `policy/pull-request.md`: rulesets, the `release` environment, the workflow token, secret scanning, private vulnerability reporting and Dependabot security updates.
 * **Role:** the one way to protect a repository. An administrator runs the script once in a Codespace, and again after a change to the ruleset files.
 * **Interface:** `scripts/protect-repository.sh [OWNER/NAME]`; exit status 0 when every setting matches the repository files, 1 otherwise. The file is an installed copy of `assets/templates/protect-repository.sh`.
 * **Decision:** [0014](../decisions/0014-bash-script-applies-repository-settings.md).
 * **Code:** [scripts/](../../scripts/)
+
+## Trust boundaries
+
+### Released skill to the agent of a user
+
+* **Crosses:** the skill text, which an agent follows with the permissions of the user, and the settings script, which the user runs as an administrator.
+* **Risk:** a changed zip makes the agent or the script act against the user.
+* **Control:** the publish job attests the checksums of the files that `build` tested.
+* **Checked by:** no test. A user can compare the zip with `SHA256SUMS` and verify the attestation.
+
+### Released doccheck to other repositories
+
+* **Crosses:** a program that `make install` downloads and that CI runs on every pull request of the repository.
+* **Risk:** a changed program hides findings, or acts with the rights of the CI job.
+* **Control:** the Makefile of each repository pins the version and the SHA-256 of the program. The publish job attests the checksums.
+* **Checked by:** no test in this repository. `make install` of each repository stops when the checksum differs.
+
+### Settings script to the GitHub settings
+
+* **Crosses:** the login of an administrator, which can change every setting of the repository.
+* **Risk:** the script applies a weaker setting, or reports a weaker setting as correct.
+* **Control:** the script stops without administration rights, ignores the integration token and reads settings back. The read-back does not compare every parameter ([open question](open-questions.md#ruleset-behaviour-is-partly-untested)).
+* **Tested by:** `tests/scripts/test_protect_repository.py`, against a fake `gh`.
+
+### Pull request to the protected files
+
+* **Crosses:** changes from an agent that pushes as the owner.
+* **Risk:** a change weakens the policy, the checks or the release.
+* **Control:** none beyond the `ci` check, which the same pull request can change ([open question](open-questions.md#no-approval-gate-on-protected-files)). This departs from the policy ([decision 0015](../decisions/0015-no-approval-gate-until-policy-bot.md)).
 
 ## Release flow
 

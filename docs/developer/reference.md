@@ -4,7 +4,7 @@ Each target is a Make target. `VERSION_TAG` sets the version for `package` (defa
 
 ## install
 
-Installs `jq` and `shellcheck` with `apt-get` when missing, installs `uv` at the pinned version and syncs the locked environment. Run once in a new environment. Needs `python3` with `pip`, `apt-get`, and refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`.
+Installs `jq`, `shellcheck` and Go with `apt-get` when missing, installs `uv` at the pinned version, syncs the locked environment and downloads the Go modules. Run once in a new environment. Needs `python3` with `pip`, `apt-get`, and refuses to run unless `CI` is `true`, `/.dockerenv` exists, or `DEDICATED_ENVIRONMENT` is `1`.
 
 ## verify
 
@@ -12,31 +12,31 @@ Runs `check-format`, `lint`, `vulnerability-check`, `test` and `docs-check`. Run
 
 ## check-format
 
-Runs `ruff format --check` over `src` and `tests`.
+Runs `ruff format --check` over `src` and `tests`, and `gofmt` over the Go code.
 
 ## lint
 
-Runs `ruff check`, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action pins in the templates, and runs `shellcheck` over `scripts/`.
+Runs `ruff check` with the static security rules, `go vet`, `staticcheck` and `gosec`, validates each skill with `skills-ref`, runs `skilllint` for the size caps, the paths in `SKILL.md` and the action placeholders in the templates, runs `shellcheck` over `scripts/`, and runs `zizmor` over `.github/` and the workflow templates.
 
 ## vulnerability-check
 
-Exports the locked dependencies, without `skills-ref`, and audits them with `pip-audit`. Needs network access to the vulnerability service.
+Exports the locked dependencies, without `skills-ref`, and audits them with `pip-audit`. Runs `govulncheck` over the Go code. Needs network access to the vulnerability service.
 
 ## package
 
-Builds `dist/<skill>_<version>.zip` for each skill under `skills/`, and `dist/SHA256SUMS`. Deletes `dist/` first.
+Builds `dist/<skill>_<version>.zip` for each skill under `skills/`, `dist/doccheck_<version>_linux_amd64` and `dist/SHA256SUMS`. Deletes `dist/` first.
 
 ## test
 
-Runs `package`, then every test once under coverage.py. A skipped test fails the run. The coverage report fails below 95 per cent.
+Runs `package`, then every Python test once under coverage.py and every Go test once with a coverage profile. The Go tests of the program run the built `doccheck`. A skipped test fails the run. Coverage below 95 per cent in either language fails the run.
 
 ## fmt
 
-Runs `ruff format` over `src` and `tests`. Rewrites files.
+Runs `ruff format` over `src` and `tests`, and `gofmt` over the Go code. Rewrites files.
 
 ## docs-check
 
-Runs `package`, then the rules of the documentation check over the repository and `dist/`. A failure starts with `rule N:`.
+Runs `package`, then the built `doccheck` over the repository and `dist/`. A finding starts with `rule N:`; [the rules](../../skills/repo-way-of-working/references/docs-check-spec.md) explain the number.
 
 ## scripts/protect-repository.sh
 

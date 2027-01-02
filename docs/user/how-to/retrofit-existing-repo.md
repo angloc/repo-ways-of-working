@@ -7,7 +7,7 @@ You need:
 * a container or a dedicated virtual machine where the agent can run `make`.
 
 1. Ask the agent: "Use repo-way-of-working to retrofit `<owner>/<name>` to the current edition."
-2. Read the list of gaps and the proposed use cases. Answer each question. The agent changes no file before you see the list.
+2. Read the proposed content types, the list of gaps and the proposed use cases. Answer each question. The agent changes no file before you see the list.
 3. Confirm what the pull request should add.
 4. Review the pull request, then merge the pull request.
 

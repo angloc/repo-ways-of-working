@@ -4,7 +4,7 @@ The angloc way of working, delivered as an agent skill. The skill installs one d
 
 ## Current state
 
-The skill is at edition 0.2.1. The only release so far is the pre-release `v0.2.0-rc.1`. The [user documents](docs/user/README.md) cover each delivered [use case](docs/knowledge/use-cases.md). No licence has been chosen.
+The skill text is at edition 0.5.1. Only pre-releases exist so far. The [user documents](docs/user/README.md) cover each delivered [use case](docs/knowledge/use-cases.md); the [open questions](docs/knowledge/open-questions.md#some-procedures-are-released-without-a-trial) name the procedures that nobody has tried from a release. A release holds `repo-way-of-working_<version>.zip` and `doccheck_<version>_linux_amd64`, the documentation check for every repository that follows the policy. No licence has been chosen.
 
 ## Check the repository
 

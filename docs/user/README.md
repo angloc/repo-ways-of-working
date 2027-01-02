@@ -7,3 +7,5 @@
 * [Retrofit an existing repository](how-to/retrofit-existing-repo.md) - Read when a repository predates the way of working.
 * [Change the policy](how-to/change-policy.md) - Read to change the rules and release a new edition.
 * [Propagate a policy change](how-to/propagate-policy.md) - Read to bring repositories to a new edition.
+* [Check a repository](how-to/check-repo.md) - Read to find the documentation rules that a repository breaks.
+* [Reference](reference.md) - Read for the arguments, the output and the exit status of `doccheck`.
